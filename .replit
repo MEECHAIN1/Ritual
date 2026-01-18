@@ -29,7 +29,7 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev -- --host --port 3000 --strictPort"
+args = "npm run dev -- --host --port 5000 --strictPort"
 waitForPort = 3000
 
 [[workflows.workflow]]
