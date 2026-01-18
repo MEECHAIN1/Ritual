@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import { useAccount, useChainId } from 'wagmi';
 import { createWalletClient, http, parseEther, type Chain } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { ritualchain } from '../wagmi';
+import { ritualChain } from '../wagmi';
 
-// ดึงจาก env เพื่อหลบการสแกน
-// @ts-ignore
 const LOCAL_FUNDER_KEY = import.meta.env.VITE_LOCAL_FUNDER_KEY || "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
 
 export const RitualFaucet = () => {
@@ -17,8 +15,8 @@ export const RitualFaucet = () => {
   const handleFaucet = async () => {
     if (!address) return;
     
-    // Check if on correct chain
-    if (chainId !== ritualchain.id) {
+ 
+    if (chainId !== ritualChain.id) {
       alert("กรุณาสลับเครือข่ายไปที่ RitualChain ก่อน");
       return;
     }
@@ -27,12 +25,12 @@ export const RitualFaucet = () => {
     try {
       const funderAccount = privateKeyToAccount(LOCAL_FUNDER_KEY as `0x${string}`);
       
-      // Use the actual RPC URL from the chain configuration
-      const rpcUrl = ritualchain.rpcUrls.default.http[0];
+
+      const rpcUrl = ritualChain.rpcUrls.default.http[0];
       
       const funderClient = createWalletClient({
         account: funderAccount,
-        chain: ritualchain as Chain,
+        chain: ritualChain as Chain,
         transport: http(rpcUrl)
       });
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { useAccount, useChainId, useSwitchChain } from "wagmi";
-import { ritualchain } from "../wagmi";
+import { ritualChain } from "../wagmi";
 import { useCelebration } from "../context/CelebrationContext";
 import { useTranslation } from "../utils/TranslationProvider";
 
@@ -14,13 +14,13 @@ const NetworkBanner: React.FC = () => {
   if (!isConnected) return null;
 
   const isSupported = chains.some(c => c.id === chainId);
-  if (isSupported && chainId === ritualchain.id) {
+  if (isSupported && chainId === ritualChain.id) {
     return null;
   }
 
   const handleSwitch = async () => {
     try {
-        await switchChain({ chainId: ritualchain.id });
+        await switchChain({ chainId: ritualChain.id });
         triggerCelebration(t("banner.connected"));
     } catch (e) {
         console.error("Failed to switch chain", e);
@@ -42,15 +42,15 @@ const NetworkBanner: React.FC = () => {
             </div>
             <div className="text-center md:text-left">
                 <h3 className="font-bold text-white tracking-wide flex items-center justify-center md:justify-start gap-2">
-                    {chainId === ritualchain.id ? "Connected to RitualChain" : `Connected to ${currentChainName}`}
+                    {chainId === ritualChain.id ? "Connected to RitualChain" : `Connected to ${currentChainName}`}
                 </h3>
                 <p className="text-meebot-text-secondary text-sm">
-                    {chainId === ritualchain.id ? t("banner.ready") : t("banner.wrong_desc")}
+                    {chainId === ritualChain.id ? t("banner.ready") : t("banner.wrong_desc")}
                 </p>
             </div>
         </div>
 
-        {chainId !== ritualchain.id && (
+        {chainId !== ritualChain.id && (
           <button
             onClick={handleSwitch}
             disabled={isPending}

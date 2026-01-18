@@ -16,21 +16,14 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       host: true,
-      port: 5000,
-      watch: {
+      port: 3000,
+      allowedHosts: true,
     },
-    ignored: [
-      '**/node_modules/**',
-      '**/.local/**',
-      '**/.cache/**',
-      '**/dist/**'
-    ],
-      usePolling: true,
-        interval: 1000, 
-      },
-      hmr: {
-        clientPort: 443
-      },
+    preview: {
+      host: '0.0.0.0', // แก้จาก true เป็น '0.0.0.0' เพื่อความชัวร์
+      port: 5000,
+      strictPort: true,
+    },
     optimizeDeps: {
       esbuildOption: {
         define: {
@@ -47,7 +40,6 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, 'src'),
       }
     },
-
 build: {
   rollupOptions: {
     output: {

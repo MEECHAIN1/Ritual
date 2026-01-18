@@ -5,9 +5,9 @@ import { mainnet, sepolia, base, optimism, arbitrum, polygon, bsc } from "wagmi/
 
 const rpcUrl = import.meta.env.VITE_RPC_URL || "http://127.0.0.1:8545";
 
-export const ritualchain = defineChain({
+export const ritualChain = defineChain({
   id: 31337,
-  name: "RitualChain",
+  name: "ritualChain",
   nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
   rpcUrls: { 
     default: { http: [rpcUrl] } 
@@ -21,10 +21,10 @@ export const ritualchain = defineChain({
 export const config = getDefaultConfig({
   appName: "MeeChain",
   projectId: "eaaeb12e7ddec97201cb6e44202bea16",
-  chains: [ bsc, ritualchain, mainnet, sepolia, base, optimism, arbitrum, polygon ],
+  chains: [ bsc, ritualChain, mainnet, sepolia, base, optimism, arbitrum, polygon ],
   transports: {
     [bsc.id]: http(),
-    [ritualchain.id]: http(undefined, {
+    [ritualChain.id]: http(undefined, {
       batch: {
         wait: 100,
       },

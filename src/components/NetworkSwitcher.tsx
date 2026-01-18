@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAccount, useChainId, useSwitchChain } from 'wagmi';
-import { ritualchain } from '../wagmi';
+import { ritualChain } from '../wagmi';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NetworkSwitcher = () => {
@@ -23,7 +23,7 @@ const NetworkSwitcher = () => {
   if (!isConnected) return null;
 
   const currentChain = chains.find(c => c.id === chainId);
-  const isRitual = chainId === ritualchain.id;
+  const isRitual = chainId === ritualChain.id;
 
   return (
     <div className="relative" ref={dropdownRef}>
