@@ -30,7 +30,7 @@ outputType = "console"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev -- --host --port 5000--strictPort"
-waitForPort = 80
+waitForPort = 3000,
 
 [[workflows.workflow]]
 name = "app"
@@ -53,20 +53,18 @@ author = "agent"
 outputType = "webview"
 
 [[ports]]
-localPort = 3001
-externalPort = 3001
+localPort = 3000,
 
 [[ports]]
-localPort = 5000
-externalPort = 80
+localPort = 5000,
+externalPort = 3000,
 
 [deployment]
 build = ["npm", "run", "build"]
 deploymentTarget = "autoscale"
 run = ["sh", "-c", "npm run preview"]
 
-[agent]
-expertMode = true
+[ag
 
 [userenv]
 
