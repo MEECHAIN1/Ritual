@@ -1,5 +1,6 @@
 import React from "react";
-import { useAccount, useBalance, useNetwork, useWriteContract, useReadContract } from "wagmi";
+import { useAccount, useBalance, useWriteContract, useReadContract, useChainId, useConfig } from "wagmi";
+import { getChainId } from "wagmi/actions";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { 
   MEE_CHAIN_SUPPLY_ADDRESS, 
@@ -12,10 +13,10 @@ export const CHAIN_ID = Number(import.meta.env.CHAIN_ID) || 31337;
 
 export default function Dashboard() {
   const { address, isConnected } = useAccount();
-  const { chain } = useNetwork();
-  const isCorrectNetwork = chain?.id === CHAIN_ID;
+  const chainId = useChainId();
+  const isCorrectNetwork = chainId === CHAIN_ID;
 
-  const { data: balance } = useBalance({ address, watch: true });
+  const { data: balance } = useBalance({ address });
 
   // 1. อ่านค่า Neural Luck จาก Contract
   const { data: userLuck } = useReadContract({
@@ -59,7 +60,7 @@ export default function Dashboard() {
           <div className="space-y-4">
             {/* ข้อมูลพื้นฐาน */}
             <InfoRow label="ADDRESS" value={address} isMono />
-            <InfoRow label="NETWORK" value={chain?.name || "CONNECTING..."} color={isCorrectNetwork ? "text-emerald-400" : "text-red-400"} />
+            <InfoRow label="NETWORK_ID" value={chainId} color={isCorrectNetwork ? "text-emerald-400" : "text-red-400"} />
             <InfoRow label="MCB BALANCE" value={`${balance?.formatted || '0'} ${balance?.symbol || 'MCB'}`} />
             
             {/* ข้อมูลจาก Smart Contract */}
