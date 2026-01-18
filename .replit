@@ -1,0 +1,101 @@
+modules = ["nodejs-24", "python-3.11"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["glibcLocales", "psmisc", "python312Packages.databricks-cli", "unzip"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "App Server"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Python Dashboard Server"
+
+[[workflows.workflow]]
+name = "App Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev -- --host --port 3000 --strictPort"
+waitForPort = 3000
+
+[[workflows.workflow]]
+name = "app"
+mode = "sequential"
+author = 45930370
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+
+[[workflows.workflow]]
+name = "Run build"
+mode = "sequential"
+author = 45930370
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run build"
+
+[[workflows.workflow]]
+name = "Dev"
+mode = "sequential"
+author = 45930370
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+
+[[workflows.workflow]]
+name = "Python Dashboard Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python app.py"
+waitForPort = 5000
+
+[[ports]]
+localPort = 80
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[[ports]]
+localPort = 5000
+externalPort = 3000
+
+[deployment]
+build = ["npm", "run", "build"]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "preview", "--", "--port", "5000", "--host"]
+
+[agent]
+expertMode = true
+
+[userenv]
+
+[userenv.shared]
+VITE_MINTME_OAUTH_CLIENT_ID = "2329_41keeofb0vggw8gkgs4gkko4sskk4wscs8ooo0kww880s0w4g4"
+VITE_SESSION_SECRET = "2ClD/Pnp33LYcTvbH0aHj5nnmYkaFv0E5h4AjmMuCMbCZOMD1zYpwb5a2LyDcOyh8a3wtcGvoYLxpd+hGqtjJA=="
