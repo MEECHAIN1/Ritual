@@ -29,17 +29,35 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev -- --host --port 5000--strictPort"
-waitForPort = 3000,
+args = "npm run dev -- --host --port 3000 --strictPort"
+waitForPort = 3000
 
 [[workflows.workflow]]
 name = "app"
-mode = "parallel"
+mode = "sequential"
 author = 45930370
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm install"
+args = "npm install"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+
+[[workflows.workflow]]
+name = "Run build"
+mode = "sequential"
+author = 45930370
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run build"
+
+[[workflows.workflow]]
+name = "Dev"
+mode = "sequential"
+author = 45930370
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
@@ -52,19 +70,29 @@ author = "agent"
 [workflows.workflow.metadata]
 outputType = "webview"
 
-[[ports]]
-localPort = 3000,
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python app.py"
+waitForPort = 5000
 
 [[ports]]
-localPort = 5000,
-externalPort = 3000,
+localPort = 80
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[[ports]]
+localPort = 5000
+externalPort = 3000
 
 [deployment]
 build = ["npm", "run", "build"]
 deploymentTarget = "autoscale"
-run = ["sh", "-c", "npm run preview"]
+run = ["npm", "run", "preview", "--", "--port", "5000", "--host"]
 
-[ag
+[agent]
+expertMode = true
 
 [userenv]
 
