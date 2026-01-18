@@ -5,20 +5,6 @@ channel = "stable-25_05"
 packages = ["glibcLocales", "psmisc", "python312Packages.databricks-cli", "unzip"]
 
 [workflows]
-runButton = "Project"
-
-[[workflows.workflow]]
-name = "Project"
-mode = "parallel"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "App Server"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Python Dashboard Server"
 
 [[workflows.workflow]]
 name = "App Server"
@@ -29,17 +15,8 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev -- --host --port 3000 --strictPort"
+args = "npm run dev -- --host --port 5000 --strictPort"
 waitForPort = 3000
-
-[[workflows.workflow]]
-name = "Run build"
-mode = "sequential"
-author = 45930370
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run build"
 
 [[workflows.workflow]]
 name = "Dev"
@@ -48,19 +25,10 @@ author = 45930370
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev"
-
-[[workflows.workflow]]
-name = "Python Dashboard Server"
-author = "agent"
+args = "pnpm run dev"
 
 [workflows.workflow.metadata]
 outputType = "webview"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "python app.py"
-waitForPort = 5000
 
 [[workflows.workflow]]
 name = "pnpm run dev"
@@ -76,21 +44,20 @@ task = "shell.exec"
 args = "pnpm run dev"
 
 [[ports]]
-localPort = 80
-externalPort = 3001
+localPort = 3000
+externalPort = 3000
 
 [[ports]]
-localPort = 3000
-externalPort = 80
+localPort = 4173
 
 [[ports]]
 localPort = 5000
-externalPort = 3000
+externalPort = 3002
 
 [deployment]
 build = ["npm", "run", "build"]
 deploymentTarget = "autoscale"
-run = ["npm", "run", "preview", "--", "--port", "5000", "--host"]
+run = ["sh", "-c", "npm run preview"]
 
 [agent]
 expertMode = true

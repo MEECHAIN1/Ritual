@@ -1,42 +1,26 @@
-import { getDefaultConfig } from "@rainbow-me/rainbowkit";
-import { defineChain } from "viem";
-import { http } from "wagmi";
-import { mainnet, sepolia, base, optimism, arbitrum, polygon, bsc } from "wagmi/chains";
+import { createConfig, http } from 'wagmi';
+import { mainnet, bsc } from 'wagmi/chains';
+import { defineChain } from 'viem';
 
-const rpcUrl = import.meta.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app";
+// ดึง RPC จาก ENV หรือใช้ค่า Default
+const RPC = import.meta.env.VITE_RPC_URL || 'https://ritual-chain--praphaprawanta.replit.app';
 
 export const ritualChain = defineChain({
-  id: 1337,
-  name: "ritualChain",
-  nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
-  rpcUrls: { 
-    default: { http: [rpcUrl] } 
-  },
-  blockExplorers: {
-    default: { name: "RitualScan", url: "http://127.0.0.1:8545" }
+  id: 1337, // มั่นใจว่าตรงกับ Hardhat Config
+  name: 'RitualChain',
+  nativeCurrency: { name: 'MeeChain', symbol: 'MCB', decimals: 18 },
+  rpcUrls: {
+    default: { http: [RPC] },
+    public: { http: [RPC] },
   },
   testnet: true,
 });
 
-export const config = getDefaultConfig({
-  appName: "MeeChain",
-  projectId: "c57ca95b47569778a828d19178114f4db188b89b763c899ba0be274e97267d96",
-  chains: [ bsc, ritualChain, mainnet, sepolia, base, optimism, arbitrum, polygon ],
+export const config = createConfig({
+  chains: [ritualChain, mainnet, bsc],
   transports: {
-    [bsc.id]: http(),
-    [ritualChain.id]: http(undefined, {
-      batch: {
-        wait: 100,
-      },
-      retryCount: 2,
-      retryDelay: 1000,
-    }),
+    [ritualChain.id]: http(RPC),
     [mainnet.id]: http(),
-    [sepolia.id]: http(),
-    [base.id]: http(),
-    [optimism.id]: http(),
-    [arbitrum.id]: http(),
-    [polygon.id]: http(),
+    [bsc.id]: http(),
   },
-  ssr: false,
 });

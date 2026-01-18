@@ -1,5 +1,6 @@
 import { ChainMap } from '../types';
 
+// 1. ABIs
 export const ERC20_ABI = [
   "function name() view returns (string)",
   "function symbol() view returns (string)",
@@ -52,22 +53,21 @@ export const MEE_CHAIN_SUPPLY_ABI = [
   {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"}],"name":"SupplyTriggered","type":"event"}
 ];
 
+// 2. Addresses
 export const REGISTRY_CONTRACT_ADDRESS = "0x89456efA718884f48b51f4790557B4981ffC0aa2";
 export const MEE_CHAIN_SUPPLY_ADDRESS = "0x0d6a54c05cf57c0fb4c209872f2caf6fd2e89a85"; 
 
-// Developer Tools - API keys loaded from environment variables
 export const DEVELOPER_API_KEYS = (import.meta.env.VITE_DEVELOPER_API_KEYS || "").split(",").filter(Boolean);
 
-// Token Addresses
 export const T2P_TOKEN_ADDRESS_MINTME = "0x318059eb1254ad209bcc0950451197333cef650c";
 export const T2P_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444";
 export const MEE_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444";
 export const MCB_TOKEN_ADDRESS_BNB = "0x8Da6Eb1cd5c0C8cf84bD522AB7c11747DB1128C9";
 
-// OAuth Configuration - loaded from environment variables
 export const MINTME_OAUTH_CLIENT_ID = import.meta.env.VITE_MINTME_OAUTH_CLIENT_ID || "";
 export const MINTME_PUBLIC_KEY = import.meta.env.VITE_MINTME_PUBLIC_KEY || "";
 
+// 3. Chain Configurations
 export const CHAINS: ChainMap = {
   local: {
     name: "Local Node",
@@ -125,12 +125,5 @@ export const CHAINS: ChainMap = {
     rpc: "https://mainnet.optimism.io",
     symbol: "ETH",
     chainId: 10
-  },
-  mintmeDEX: {
-    name: "MintMe DEX",
-    router: "0xa6c72da53025c5291d326fadc5a1277aa21fef2c",
-    weth: "0x067fa59cd5d5cd62be16c8d1df0d80e35a1d88dc",
-    bone: "0x9D8dd79F2d4ba9E1C3820d7659A5F5D2FA1C22eF",
-    symbol: "DEX"
   }
 };

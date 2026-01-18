@@ -1,6 +1,6 @@
 // src/hooks/useMeeCard.ts
 import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
-import { MeeCardABI, CONTRACTS, CardRarity, CardData } from '../contracts/addresses';
+import { MeeCardABI, CONTRACT_ADDRESSES, CardRarity, CardData } from '../contracts/addresses';
 import { useState, useEffect } from 'react';
 
 /**
@@ -10,13 +10,13 @@ export function useUserCards() {
   const { address } = useAccount();
   
   const { data: cardIds, isLoading, refetch } = useReadContract({
-    address: CONTRACTS.MeeCard as `0x${string}`,
-    abi: MeeCardABI,
+    address: CONTRACT_ADDRESSES.MeeCard as `0x${string}`,
+   abi: MeeCardABI,
     functionName: 'getUserCards',
     args: address ? [address] : undefined,
     query: {
-      enabled: !!address && !!CONTRACTS.MeeCard && CONTRACTS.MeeCard !== '',
-    },
+      enabled: !!address && !!CONTRACT_ADDRESSES.MeeCard && CONTRACT_ADDRESSES.MeeCard !== '',
+    }
   });
 
   return {
@@ -31,12 +31,12 @@ export function useUserCards() {
  */
 export function useCardData(tokenId: bigint | undefined) {
   const { data: cardData, isLoading } = useReadContract({
-    address: CONTRACTS.MeeCard as `0x${string}`,
+    address: CONTRACT_ADDRESSES.MeeCard as `0x${string}`,
     abi: MeeCardABI,
     functionName: 'cardData',
     args: tokenId !== undefined ? [tokenId] : undefined,
     query: {
-      enabled: tokenId !== undefined && !!CONTRACTS.MeeCard && CONTRACTS.MeeCard !== '0x0000000000000000000000000000000000000000',
+      enabled: tokenId !== undefined && !!CONTRACT_ADDRESSES.MeeCard && CONTRACT_ADDRESSES.MeeCard !== '0x0000000000000000000000000000000000000000',
     },
   });
 
@@ -115,7 +115,7 @@ export function useMintCard() {
     ipfsHash: string
   ) => {
     return writeContract({
-      address: CONTRACTS.MeeCard as `0x${string}`,
+      address: CONTRACT_ADDRESSES.MeeCard as `0x${string}`,
       abi: MeeCardABI,
       functionName: 'mintCard',
       args: [to, rarity, ipfsHash],

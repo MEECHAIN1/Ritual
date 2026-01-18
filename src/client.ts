@@ -4,7 +4,7 @@ import { defineChain } from 'viem';
 
 const RPC = import.meta.env.VITE_RPC_URL || 'https://ritual-chain--praphaprawanta.replit.app';
 
-export const ritualchain = defineChain({
+export const ritualChain = defineChain({
   id: 1337,
   name: 'RitualChain',
   nativeCurrency: { name: 'MeeChain', symbol: 'MCB', decimals: 18 },
@@ -16,9 +16,9 @@ export const ritualchain = defineChain({
 });
 
 export const wagmiClient = createConfig({
-  chains: [ritualchain, mainnet, bsc],
+  chains: [ritualChain, mainnet, bsc],
   transports: {
-    [ritualchain.id]: http(),
+    [rituaChain.id]: http(),
     [mainnet.id]: http(),
     [bsc.id]: http(),
   },

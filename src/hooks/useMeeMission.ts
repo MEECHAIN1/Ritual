@@ -1,17 +1,17 @@
 // src/hooks/useMeeMission.ts
 import { useAccount, useReadContract as useRead, useWriteContract as useWrite, useWaitForTransactionReceipt as useWaitForReceipt } from 'wagmi';
-import { MeeMissionABI, CONTRACTS, MissionStatus, UserMissionProgress, CardRarity } from '../contracts/addresses';
+import { MeeMissionABI, CONTRACT_ADDRESSES, MissionStatus, UserMissionProgress, CardRarity } from '../contracts/addresses';
 
 /**
  * Hook สำหรับอ่านภารกิจที่กำลัง active
  */
 export function useActiveMissions() {
   const { data: missionIds, isLoading, refetch } = useRead({
-    address: CONTRACTS.MeeMission as `0x${string}`,
+    address: CONTRACT_ADDRESSES.MeeMission as `0x${string}`,
     abi: MeeMissionABI,
     functionName: 'getActiveMissions',
     query: {
-      enabled: !!CONTRACTS.MeeMission && CONTRACTS.MeeMission !== '',
+      enabled: !!CONTRACT_ADDRESSES.MeeMission && CONTRACT_ADDRESSES.MeeMission !== '',
     },
   });
 
@@ -27,12 +27,12 @@ export function useActiveMissions() {
  */
 export function useMissionData(missionId: bigint | undefined) {
   const { data: missionData, isLoading } = useRead({
-    address: CONTRACTS.MeeMission as `0x${string}`,
+    address: CONTRACT_ADDRESSES.MeeMission as `0x${string}`,
     abi: MeeMissionABI,
     functionName: 'missions',
     args: missionId !== undefined ? [missionId] : undefined,
     query: {
-      enabled: missionId !== undefined && !!CONTRACTS.MeeMission && CONTRACTS.MeeMission !== '0x0000000000000000000000000000000000000000',
+      enabled: missionId !== undefined && !!CONTRACT_ADDRESSES.MeeMission && CONTRACT_ADDRESSES.MeeMission !== '0x0000000000000000000000000000000000000000',
     },
   });
 
@@ -59,12 +59,12 @@ export function useCanCompleteMission(missionId: bigint | undefined) {
   const { address } = useAccount();
   
   const { data: canComplete, isLoading } = useRead({
-    address: CONTRACTS.MeeMission as `0x${string}`,
+    address: CONTRACT_ADDRESSES.MeeMission as `0x${string}`,
     abi: MeeMissionABI,
     functionName: 'canCompleteMission',
     args: address && missionId !== undefined ? [address, missionId] : undefined,
     query: {
-      enabled: !!address && missionId !== undefined && !!CONTRACTS.MeeMission && CONTRACTS.MeeMission !== '0x0000000000000000000000000000000000000000',
+      enabled: !!address && missionId !== undefined && !!CONTRACT_ADDRESSES.MeeMission && CONTRACT_ADDRESSES.MeeMission !== '0x0000000000000000000000000000000000000000',
     },
   });
 
@@ -81,12 +81,12 @@ export function useUserMissionProgress(missionId: bigint | undefined) {
   const { address } = useAccount();
   
   const { data: progress, isLoading } = useRead({
-    address: CONTRACTS.MeeMission as `0x${string}`,
+    address: CONTRACT_ADDRESSES.MeeMission as `0x${string}`,
     abi: MeeMissionABI,
     functionName: 'getUserMissionProgress',
     args: address && missionId !== undefined ? [address, missionId] : undefined,
     query: {
-      enabled: !!address && missionId !== undefined && !!CONTRACTS.MeeMission && CONTRACTS.MeeMission !== '0x0000000000000000000000000000000000000000',
+      enabled: !!address && missionId !== undefined && !!CONTRACT_ADDRESSES.MeeMission && CONTRACT_ADDRESSES.MeeMission !== '0x0000000000000000000000000000000000000000',
     },
   });
 
@@ -114,7 +114,7 @@ export function useCompleteMission() {
 
   const completeMission = async (missionId: bigint) => {
     return writeContract({
-      address: CONTRACTS.MeeMission as `0x${string}`,
+      address: CONTRACT_ADDRESSES.MeeMission as `0x${string}`,
       abi: MeeMissionABI,
       functionName: 'completeMission',
       args: [missionId],

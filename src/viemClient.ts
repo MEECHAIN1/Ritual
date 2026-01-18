@@ -1,7 +1,8 @@
 import { createPublicClient, http, defineChain } from 'viem';
+import { fallback, http } from 'viem'
 
 export const ritualchain = defineChain({
-  id: 1337,
+  id: 31337,
   name: "RitualChain",
   nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
   rpcUrls: { 
@@ -12,13 +13,16 @@ export const ritualchain = defineChain({
 
 const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app";
 
+// ใน config...
 export const client = createPublicClient({
-  chain: ritualchain,
-  transport: http(PRIMARY_RPC, {
-    timeout: 10000,
-    retryCount: 3,
-    retryDelay: 1000,
-  }),
+  chain: ritualChain,
+transports: {
+  [ritualChain.id]: fallback([
+    http("https://rpc.meechain.io"),           // ตัวเลือกที่ 1 (เร็วสุด)
+    http("https://meechain.drpc.org"),        // ตัวเลือกที่ 2 (สำรอง)
+    http("http://127.0.0.1:8545"),           // ตัวเลือกที่ 3 (Local)
+  ], { rank: true }), // rank: true จะช่วยเช็คและเลือกตัวที่ตอบสนองดีที่สุดให้
+},
   batch: {
     multicall: true, 
   }, 

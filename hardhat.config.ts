@@ -1,14 +1,22 @@
 import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-verify";
+import "@nomicfoundation/hardhat-toolbox"; // แนะนำให้ใช้ toolbox เพื่อความครบเครื่อง
 import * as dotenv from "dotenv";
 
 dotenv.config();
 
 const config: HardhatUserConfig = {
-  solidity: "0.8.20",
+  solidity: {
+    version: "0.8.20",
+    settings: {
+      optimizer: {
+        enabled: true,
+        runs: 200,
+      },
+    },
+  },
   networks: {
     hardhat: {
-      chainId: 1337
+      chainId: 31337 // ปรับให้ตรงกับ Frontend
     },
     ritual: {
       url: process.env.VITERPCURL || "https://ritual-chain--praphaprawanta.replit.app",

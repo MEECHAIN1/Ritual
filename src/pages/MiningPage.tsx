@@ -1,191 +1,161 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import { useTranslation } from "../utils/TranslationProvider";
 import { useCelebration } from "../context/CelebrationContext";
 import { useAccount, useConnect, useWriteContract } from "wagmi";
 import { useMining } from "../context/MiningContext";
-import { MEE_CHAIN_SUPPLY_ADDRESS, MEE_CHAIN_SUPPLY_ABI } from "../constants";
+import { parseAbi } from 'viem';
+
+// --- Configuration ---
+const MINING_CONTRACT_ADDRESS = '0xYourContractAddressHere'; // ใส่ Address ที่ได้จากการ Deploy
+const MINING_ABI = parseAbi([
+  'function startMining() external',
+  'function claim() external',
+  'function pendingRewards(address _user) view returns (uint256)',
+  'function miners(address _user) view returns (uint256, uint256, bool)'
+]);
 
 const MiningPage: React.FC = () => {
   const { t } = useTranslation();
   const { triggerCelebration } = useCelebration();
-  const { address, isConnected } = useAccount(); // ดึง address มาใช้
+  const { address, isConnected } = useAccount();
   const { connectAsync, connectors } = useConnect();
   const { isMining, minedAmount, hashRate, logs, setIsMining, setLogs } = useMining();
-
+  
   const logsRef = useRef<HTMLDivElement>(null);
 
-  const { writeContract, isPending: isClaiming } = useWriteContract();
+  // Wagmi Hook สำหรับเขียนข้อมูลลง Blockchain
+  const { writeContract, isPending: isTxPending } = useWriteContract();
 
+  // 🎁 ฟังก์ชัน Claim เหรียญจาก Contract จริง
   const handleClaimTokens = () => {
-    if (!address || minedAmount <= 0) return;
+    if (!isConnected) return triggerCelebration("⚠️ Connect Wallet First!");
+    
     writeContract({
-      address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
-      abi: MEE_CHAIN_SUPPLY_ABI,
-      functionName: 'confirmReplay', 
-      args: [address, BigInt(Math.floor(minedAmount * 10**18))],
+      address: MINING_CONTRACT_ADDRESS as `0x${string}`,
+      abi: MINING_ABI,
+      functionName: 'claim',
     }, {
-      onSuccess() {
+      onSuccess: () => {
         triggerCelebration("💰 Claim Successful!");
-        setLogs(prev => [`[System] Successfully claimed ${minedAmount.toFixed(6)} MCB`, ...prev]);
+        setLogs(prev => [`[Blockchain] Reward claimed successfully!`, ...prev]);
       },
-      onError(err) {
-        console.error("Claim failed", err);
+      onError: (err) => {
+        console.error(err);
         triggerCelebration("❌ Claim Failed!");
       }
     });
   };
 
+  // ⛏️ ฟังก์ชันเริ่ม/หยุดขุด (เชื่อม Blockchain)
   const toggleMining = async () => {
-      if (!isConnected) {
-          triggerCelebration("⚠️ Connect Wallet First!");
-          try {
-              await connectAsync({ connector: connectors[0] });
-          } catch (e) {
-              console.error("Connection failed", e);
-          }
-          return;
-      }
+    if (!isConnected) {
+      triggerCelebration("⚠️ Connect Wallet First!");
+      try {
+        await connectAsync({ connector: connectors[0] });
+      } catch (e) { console.error(e); }
+      return;
+    }
 
-      if (!isMining) {
+    if (!isMining) {
+      // เรียกฟังก์ชัน startMining ใน Contract
+      writeContract({
+        address: MINING_CONTRACT_ADDRESS as `0x${string}`,
+        abi: MINING_ABI,
+        functionName: 'startMining',
+      }, {
+        onSuccess: () => {
           setIsMining(true);
-          triggerCelebration("⛏️ Ritual Started! Mining initiated.");
-          setLogs(prev => [`[System] Initializing mining protocol...`, ...prev]);
-      } else {
-          setIsMining(false);
-          setLogs(prev => [`[System] Mining halted.`, ...prev]);
-      }
+          triggerCelebration("⛏️ Ritual Started!");
+          setLogs(prev => [`[Blockchain] Mining protocol initiated on-chain...`, ...prev]);
+        }
+      });
+    } else {
+      setIsMining(false);
+      setLogs(prev => [`[System] Local mining halted.`, ...prev]);
+    }
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-4 md:py-8 min-h-[calc(100vh-80px)] flex flex-col justify-center">
-        <header className="text-center mb-8 md:mb-12 animate-slide-in-down">
-            <h2 className="text-3xl md:text-5xl font-bold text-meebot-text-primary mb-2 md:mb-4 flex justify-center items-center gap-3">
-                <span className={isMining ? "animate-spin" : ""}>⛏️</span> {t("mining.title")}
-            </h2>
-            <p className="text-meebot-text-secondary max-w-lg mx-auto px-4 text-sm md:text-base">
-                {t("mining.desc")}
-            </p>
-        </header>
+    <div className="max-w-5xl mx-auto py-4 md:py-8 min-h-[calc(100vh-80px)] flex flex-col justify-center px-4">
+      {/* Header Section */}
+      <header className="text-center mb-8 animate-slide-in-down">
+        <h2 className="text-3xl md:text-5xl font-bold text-meebot-text-primary mb-2 flex justify-center items-center gap-3">
+          <span className={isMining ? "animate-spin" : ""}>⛏️</span> {t("mining.title")}
+        </h2>
+        <p className="text-meebot-text-secondary max-w-lg mx-auto text-sm md:text-base">
+          {t("mining.desc")}
+        </p>
+      </header>
+
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         
-        <button
-            disabled={minedAmount <= 0 || isClaiming}
-            className={`relative z-10 w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 transform active:scale-95 shadow-lg flex items-center justify-center gap-2 ${
-              minedAmount > 0 && !isClaiming
-                ? "bg-green-500 hover:bg-green-600 text-white shadow-[0_0_20px_rgba(34,197,94,0.4)]" 
-                : "bg-gray-700 text-gray-400 cursor-not-allowed"
-            }`}
-            onClick={handleClaimTokens} // ✅ เรียกใช้ฟังก์ชันจริง
-          >
-            {isClaiming ? (
-              <>⏳ PROCESSING...</>
-            ) : (
-              <>💰 {t("mining.claim") || "Claim Tokens"}</>
-            )}
-          </button>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch px-2 md:px-0">
-            {/* Left: Control Panel */}
-            <div className="bg-meebot-surface border border-meebot-border rounded-2xl p-6 md:p-8 relative overflow-hidden flex flex-col justify-between shadow-2xl">
-                <div className="relative z-10">
-                    <div className="flex justify-between items-center mb-6">
-                        <span className="text-meebot-text-secondary text-sm font-bold uppercase tracking-widest">{t("mining.status")}</span>
-                        <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border ${isMining ? 'bg-green-500/10 text-green-400 border-green-500/30' : 'bg-red-500/10 text-red-400 border-red-500/30'}`}>
-                            <span className={`w-2 h-2 rounded-full ${isMining ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`}></span>
-                            {isMining ? t("mining.status.active") : t("mining.status.idle")}
-                        </div>
-                    </div>
-
-                    <div className="mb-8 text-center py-8 border-2 border-dashed border-meebot-border rounded-xl bg-meebot-bg/30 relative">
-                        {/* MeeChain Brand Image */}
-                        <div className="flex justify-center mb-4 relative z-10">
-                            <div className={`transition-all duration-1000 ${isMining ? 'scale-110 drop-shadow-[0_0_20px_rgba(255,137,6,0.4)]' : 'opacity-80'}`}>
-                                <img src="/images/logo.png" className={`w-32 h-32 object-contain ${isMining ? 'animate-[bounce_2s_ease-in-out_infinite]' : ''}`} alt="MeeChain Miner" />
-                            </div>
-                        </div>
-                        {/* Background Pulse when mining */}
-                        {isMining && (
-                            <div className="absolute inset-0 bg-meebot-accent/5 animate-pulse rounded-xl"></div>
-                        )}
-                        <span className="block text-meebot-text-secondary mb-2 text-sm">{t("mining.hashrate")}</span>
-                        <span className={`text-4xl font-mono font-bold ${isMining ? 'text-meebot-accent' : 'text-meebot-text-secondary'}`}>
-                            {hashRate.toFixed(2)} <span className="text-lg">MH/s</span>
-                        </span>
-                    </div>
-
-                    <div className="flex justify-between items-end mb-2">
-                         <span className="text-meebot-text-secondary text-sm">{t("mining.mined")}</span>
-                    </div>
-                    <div className="bg-black/40 p-4 rounded-lg border border-meebot-border font-mono text-2xl text-white mb-8 flex justify-between items-center">
-                        <span>{minedAmount.toFixed(6)}</span>
-                        <span className="text-sm text-meebot-accent font-bold">MCB</span>
-                    </div>
-                </div>
-
-                <button
-                    onClick={toggleMining}
-                    className={`relative z-10 w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 transform active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 ${
-                        isMining 
-                        ? "bg-red-500 hover:bg-red-600 text-white shadow-[0_0_20px_rgba(239,68,68,0.4)]" 
-                        : "bg-meebot-accent hover:bg-meebot-highlight text-white shadow-[0_0_20px_rgba(255,137,6,0.4)]"
-                    }`}
-                >
-                    {isMining ? (
-                        <>🛑 {t("mining.stop")}</>
-                    ) : (
-                        <>⚡ {t("mining.start")}</>
-                    )}
-                </button>
-
-                <button
-                    disabled={minedAmount <= 0}
-                    className={`relative z-10 w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 transform active:scale-95 shadow-lg flex items-center justify-center gap-2 ${
-                        minedAmount > 0
-                        ? "bg-green-500 hover:bg-green-600 text-white shadow-[0_0_20px_rgba(34,197,94,0.4)]" 
-                        : "bg-gray-700 text-gray-400 cursor-not-allowed"
-                    }`}
-                    onClick={() => {
-                        if (minedAmount > 0) {
-                            alert(`Claimed ${minedAmount.toFixed(6)} MCB!`);
-                        }
-                    }}
-                >
-                    💰 {t("mining.claim") || "Claim Tokens"}
-                </button>
+        {/* Left: Control Panel */}
+        <div className="bg-meebot-surface border border-meebot-border rounded-2xl p-6 shadow-2xl flex flex-col justify-between">
+          <div className="flex justify-between items-center mb-6">
+            <span className="text-meebot-text-secondary text-xs font-bold uppercase tracking-widest">{t("mining.status")}</span>
+            <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border ${isMining ? 'bg-green-500/10 text-green-400 border-green-500/30' : 'bg-red-500/10 text-red-400 border-red-500/30'}`}>
+              <span className={`w-2 h-2 rounded-full ${isMining ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`}></span>
+              {isMining ? "ACTIVE" : "IDLE"}
             </div>
+          </div>
 
-            {/* Right: Terminal Log & Visual */}
-            <div className="bg-black border border-meebot-border rounded-2xl p-6 font-mono text-xs md:text-sm text-green-400 flex flex-col h-[500px] shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-8 bg-meebot-surface border-b border-meebot-border flex items-center px-4 gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span className="ml-2 text-meebot-text-secondary opacity-50">ritual_miner_v1.exe</span>
-                </div>
-                
-                <div className="mt-8 flex-1 overflow-y-auto custom-scrollbar space-y-1 opacity-90" ref={logsRef}>
-                    <div className="text-meebot-text-secondary opacity-50 mb-4">
-                        {">"} Connecting to node: wss://ritual-chain.rpc... OK<br/>
-                        {">"} Loading ancient scriptures... OK<br/>
-                        {">"} Calibrating spectral sensors... OK<br/>
-                        {">"} Ready to channel.
-                    </div>
-                    {logs.map((log, i) => (
-                        <div key={i} className="animate-fade-in">
-                            <span className="text-green-600">{">"}</span> {log}
-                        </div>
-                    ))}
-                    {isMining && (
-                        <div className="animate-pulse">_</div>
-                    )}
-                </div>
+          <div className="mb-6 text-center py-8 border-2 border-dashed border-meebot-border rounded-xl bg-meebot-bg/30 relative overflow-hidden">
+            <img src="/images/logo.png" className={`w-24 h-24 mx-auto mb-4 object-contain ${isMining ? 'animate-bounce' : 'grayscale'}`} alt="Logo" />
+            <span className="block text-meebot-text-secondary text-sm mb-1">{t("mining.hashrate")}</span>
+            <span className="text-3xl font-mono font-bold text-meebot-accent">{hashRate.toFixed(2)} MH/s</span>
+          </div>
 
-                {/* Cyber Circle Animation */}
-                <div className="absolute bottom-4 right-4 w-24 h-24 pointer-events-none opacity-20">
-                     <div className={`w-full h-full border-4 border-t-green-500 border-r-green-500/50 border-b-transparent border-l-transparent rounded-full ${isMining ? 'animate-spin' : ''}`}></div>
-                </div>
+          <div className="bg-black/40 p-4 rounded-lg border border-meebot-border font-mono mb-6">
+            <div className="flex justify-between items-center text-white">
+              <span className="text-2xl">{minedAmount.toFixed(6)}</span>
+              <span className="text-xs text-meebot-accent font-bold">MCB</span>
             </div>
+          </div>
+
+          <div className="space-y-3">
+            <button
+              onClick={toggleMining}
+              disabled={isTxPending}
+              className={`w-full py-4 rounded-xl font-bold transition-all active:scale-95 flex items-center justify-center gap-2 ${
+                isMining ? "bg-red-500 text-white shadow-lg" : "bg-meebot-accent text-white shadow-lg"
+              }`}
+            >
+              {isTxPending ? "⏳ PROCESSING..." : isMining ? `🛑 ${t("mining.stop")}` : `⚡ ${t("mining.start")}`}
+            </button>
+
+            <button
+              onClick={handleClaimTokens}
+              disabled={minedAmount <= 0 || isTxPending}
+              className={`w-full py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${
+                minedAmount > 0 ? "bg-green-500 text-white" : "bg-gray-700 text-gray-400 cursor-not-allowed"
+              }`}
+            >
+              💰 {isTxPending ? "WAITING..." : "CLAIM MCB"}
+            </button>
+          </div>
         </div>
-     </div>
+
+        {/* Right: Terminal Log */}
+        <div className="bg-black border border-meebot-border rounded-2xl p-6 font-mono text-xs text-green-400 h-[450px] relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 left-0 w-full h-8 bg-meebot-surface border-b border-meebot-border flex items-center px-4 gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+            <span className="ml-2 text-[10px] text-meebot-text-secondary">ritual_miner_v2.0_stable</span>
+          </div>
+          
+          <div className="mt-8 h-full overflow-y-auto custom-scrollbar pb-10" ref={logsRef}>
+            {logs.map((log, i) => (
+              <div key={i} className="mb-1 leading-relaxed opacity-90 animate-fade-in">
+                <span className="text-green-800">[{new Date().toLocaleTimeString()}]</span> {log}
+              </div>
+            ))}
+            {isMining && <div className="inline-block w-2 h-4 bg-green-500 animate-pulse align-middle ml-1"></div>}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
