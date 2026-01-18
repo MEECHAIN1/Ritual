@@ -1,4 +1,4 @@
-import { config } from '../wagmi';
+import { wagmiClient } from '../client';
 import { createPublicClient, http, Address, parseEther } from 'viem';
 import { getPublicClient } from '@wagmi/core';
 
@@ -13,7 +13,7 @@ export async function canAffordGas({
   data?: `0x${string}`;
   value?: bigint;
 }) {
-  const publicClient = getPublicClient(config);
+  const publicClient = getPublicClient(wagmiClient);
   if (!publicClient) throw new Error("Public client not found");
 
   const [balance, gas, gasPrice] = await Promise.all([

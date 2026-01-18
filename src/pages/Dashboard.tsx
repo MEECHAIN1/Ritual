@@ -1,5 +1,5 @@
 import React from "react";
-import { useAccount, useBalance, useNetwork, useContractWrite, usePrepareContractWrite, useReadContract } from "wagmi";
+import { useAccount, useBalance, useNetwork, useWriteContract, useReadContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { 
   MEE_CHAIN_SUPPLY_ADDRESS, 
@@ -25,16 +25,17 @@ export default function Dashboard() {
     args: [address],
   });
 
-  // 2. เตรียมการเขียน Transaction (Trigger Supply)
-  const { config: supplyConfig } = usePrepareContractWrite({
-    address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
-    abi: MEE_CHAIN_SUPPLY_ABI,
-    functionName: 'triggerSupply',
-    args: [address],
-    enabled: !!isConnected && !!isCorrectNetwork,
-  });
+  const { writeContract, isPending: isSupplying } = useWriteContract();
 
-  const { write: triggerSupply, isLoading: isSupplying } = useContractWrite(supplyConfig);
+  const handleTriggerSupply = () => {
+    if (!address) return;
+    writeContract({
+      address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
+      abi: MEE_CHAIN_SUPPLY_ABI,
+      functionName: 'triggerSupply',
+      args: [address],
+    });
+  };
 
   return (
     <div className="min-h-screen bg-meebot-bg text-meebot-text-primary flex flex-col items-center justify-center p-6">
@@ -77,8 +78,8 @@ export default function Dashboard() {
 
             {/* ปุ่ม Action */}
             <button
-              onClick={() => triggerSupply?.()}
-              disabled={!triggerSupply || isSupplying}
+              onClick={handleTriggerSupply}
+              disabled={!isConnected || !isCorrectNetwork || isSupplying}
               className={`w-full py-4 mt-4 rounded-xl font-black transition-all transform active:scale-95 flex items-center justify-center gap-2
                 ${isSupplying 
                   ? 'bg-slate-800 text-slate-500 cursor-not-allowed' 

@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "../utils/TranslationProvider";
 import { useCelebration } from "../context/CelebrationContext";
-import { useAccount, useConnect } from "wagmi";
+import { useAccount, useConnect, useWriteContract } from "wagmi";
 import { useMining } from "../context/MiningContext";
-import { useContractWrite, usePrepareContractWrite } from "wagmi";
 import { MEE_CHAIN_SUPPLY_ADDRESS, MEE_CHAIN_SUPPLY_ABI } from "../constants";
 
 const MiningPage: React.FC = () => {
@@ -15,27 +14,26 @@ const MiningPage: React.FC = () => {
 
   const logsRef = useRef<HTMLDivElement>(null);
 
-  // 1. เตรียม Config สำหรับการ Claim
-  const { config: claimConfig } = usePrepareContractWrite({
-    address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
-    abi: MEE_CHAIN_SUPPLY_ABI,
-    functionName: 'confirmReplay', 
-    args: [address || "0x0000000000000000000000000000000000000000", BigInt(Math.floor(minedAmount * 10**18))],
-    enabled: !!isConnected && minedAmount > 0,
-  });
+  const { writeContract, isPending: isClaiming } = useWriteContract();
 
-  // 2. สร้างฟังก์ชัน Write
-  const { write: claimTokens, isLoading: isClaiming } = useContractWrite({
-    ...claimConfig,
-    onSuccess() {
-      triggerCelebration("💰 Claim Successful!");
-      setLogs(prev => [`[System] Successfully claimed ${minedAmount.toFixed(6)} MCB`, ...prev]);
-    },
-    onError(err) {
-      console.error("Claim failed", err);
-      triggerCelebration("❌ Claim Failed!");
-    }
-  });
+  const handleClaimTokens = () => {
+    if (!address || minedAmount <= 0) return;
+    writeContract({
+      address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
+      abi: MEE_CHAIN_SUPPLY_ABI,
+      functionName: 'confirmReplay', 
+      args: [address, BigInt(Math.floor(minedAmount * 10**18))],
+    }, {
+      onSuccess() {
+        triggerCelebration("💰 Claim Successful!");
+        setLogs(prev => [`[System] Successfully claimed ${minedAmount.toFixed(6)} MCB`, ...prev]);
+      },
+      onError(err) {
+        console.error("Claim failed", err);
+        triggerCelebration("❌ Claim Failed!");
+      }
+    });
+  };
 
   const toggleMining = async () => {
       if (!isConnected) {
@@ -76,7 +74,7 @@ const MiningPage: React.FC = () => {
                 ? "bg-green-500 hover:bg-green-600 text-white shadow-[0_0_20px_rgba(34,197,94,0.4)]" 
                 : "bg-gray-700 text-gray-400 cursor-not-allowed"
             }`}
-            onClick={() => claimTokens?.()} // ✅ เรียกใช้ฟังก์ชันจริง
+            onClick={handleClaimTokens} // ✅ เรียกใช้ฟังก์ชันจริง
           >
             {isClaiming ? (
               <>⏳ PROCESSING...</>
