@@ -55,21 +55,18 @@ export const MEE_CHAIN_SUPPLY_ABI = [
 export const REGISTRY_CONTRACT_ADDRESS = "0x89456efA718884f48b51f4790557B4981ffC0aa2";
 export const MEE_CHAIN_SUPPLY_ADDRESS = "0x0d6a54c05cf57c0fb4c209872f2caf6fd2e89a85"; 
 
-// Developer Tools
-export const DEVELOPER_API_KEYS = [
-  "7Z9UXKF4JJBMXB93CJAU9R3I9N6XMRVEBG",
-  "V23113D6IZYZ43E5M8DZ18FE8KHDHJU2AX",
-  "9D81DY32IWHRFXMI5D2T5JT7ZZICRWI2I4"
-];
+// Developer Tools - API keys loaded from environment variables
+export const DEVELOPER_API_KEYS = (import.meta.env.VITE_DEVELOPER_API_KEYS || "").split(",").filter(Boolean);
 
-// Token Addresses & API Keys
+// Token Addresses
 export const T2P_TOKEN_ADDRESS_MINTME = "0x318059eb1254ad209bcc0950451197333cef650c";
 export const T2P_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444";
-export const MEE_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444"; // Added this
-export const MCB_TOKEN_ADDRESS_BNB = "0x8Da6Eb1cd5c0C8cf84bD522AB7c11747DB1128C9"; // MCB
+export const MEE_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444";
+export const MCB_TOKEN_ADDRESS_BNB = "0x8Da6Eb1cd5c0C8cf84bD522AB7c11747DB1128C9";
 
-export const MINTME_OAUTH_CLIENT_ID = "2329_41keeofb0vggw8gkgs4gkko4sskk4wscs8ooo0kww880s0w4g4";
-export const MINTME_PUBLIC_KEY = "5b9112e85302f81d2b9fe1fdc36b1e4d2f3b09bc2f4e59c74a8e317ae535d598";
+// OAuth Configuration - loaded from environment variables
+export const MINTME_OAUTH_CLIENT_ID = import.meta.env.VITE_MINTME_OAUTH_CLIENT_ID || "";
+export const MINTME_PUBLIC_KEY = import.meta.env.VITE_MINTME_PUBLIC_KEY || "";
 
 export const CHAINS: ChainMap = {
   local: {
@@ -89,7 +86,7 @@ export const CHAINS: ChainMap = {
   },
   bsc: {
     name: "BNB Smart Chain",
-    rpc: "https://bnb-mainnet.g.alchemy.com/v2/J1HfoMSvISZdnANVlkTA6",
+    rpc: `https://bnb-mainnet.g.alchemy.com/v2/${import.meta.env.VITE_ALCHEMY_API_KEY || ""}`,
     symbol: "BNB",
     chainId: 56,
     contract: MEE_CHAIN_SUPPLY_ADDRESS,
@@ -97,7 +94,7 @@ export const CHAINS: ChainMap = {
   },
   shape: {
     name: "Shape Mainnet",
-    rpc: "https://shape-mainnet.g.alchemy.com/v2/J1HfoMSvISZdnANVlkTA6",
+    rpc: `https://shape-mainnet.g.alchemy.com/v2/${import.meta.env.VITE_ALCHEMY_API_KEY || ""}`,
     symbol: "ETH",
     chainId: 11011
   },

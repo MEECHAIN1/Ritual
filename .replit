@@ -97,5 +97,3 @@ expertMode = true
 [userenv]
 
 [userenv.shared]
-VITE_MINTME_OAUTH_CLIENT_ID = "2329_41keeofb0vggw8gkgs4gkko4sskk4wscs8ooo0kww880s0w4g4"
-VITE_SESSION_SECRET = "2ClD/Pnp33LYcTvbH0aHj5nnmYkaFv0E5h4AjmMuCMbCZOMD1zYpwb5a2LyDcOyh8a3wtcGvoYLxpd+hGqtjJA=="
