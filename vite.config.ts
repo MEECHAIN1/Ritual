@@ -17,8 +17,20 @@ export default defineConfig(({ mode }) => {
     server: {
       host: true,
       port: 5000,
-      allowedHosts: true,
+      watch: {
     },
+    ignored: [
+      '**/node_modules/**',
+      '**/.local/**',
+      '**/.cache/**',
+      '**/dist/**'
+    ],
+      usePolling: true,
+        interval: 1000, 
+      },
+      hmr: {
+        clientPort: 443
+      },
     optimizeDeps: {
       esbuildOption: {
         define: {
@@ -35,6 +47,7 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, 'src'),
       }
     },
+
 build: {
   rollupOptions: {
     output: {
