@@ -65,6 +65,7 @@ export const DEVELOPER_API_KEYS = [
 // Token Addresses & API Keys
 export const T2P_TOKEN_ADDRESS_MINTME = "0x318059eb1254ad209bcc0950451197333cef650c";
 export const T2P_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444";
+export const MEE_TOKEN_ADDRESS_BNB = "0x765ddcca3849ef7cf3b8203ca79705bebf864444"; // Added this
 export const MCB_TOKEN_ADDRESS_BNB = "0x8Da6Eb1cd5c0C8cf84bD522AB7c11747DB1128C9"; // MCB
 
 export const MINTME_OAUTH_CLIENT_ID = "2329_41keeofb0vggw8gkgs4gkko4sskk4wscs8ooo0kww880s0w4g4";

@@ -31,7 +31,7 @@ export default function Dashboard() {
     abi: MEE_CHAIN_SUPPLY_ABI,
     functionName: 'triggerSupply',
     args: [address],
-    enabled: isConnected && isCorrectNetwork,
+    enabled: !!isConnected && !!isCorrectNetwork,
   });
 
   const { write: triggerSupply, isLoading: isSupplying } = useContractWrite(supplyConfig);
@@ -110,5 +110,3 @@ const InfoRow = ({ label, value, isMono = false, color = "text-white" }: any) =>
     <p className={`text-sm ${isMono ? 'break-all font-mono' : 'font-bold'} ${color}`}>{value}</p>
   </div>
 );
-
-export function Dashboard()

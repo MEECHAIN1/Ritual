@@ -6,38 +6,36 @@ import { useMining } from "../context/MiningContext";
 import { useContractWrite, usePrepareContractWrite } from "wagmi";
 import { MEE_CHAIN_SUPPLY_ADDRESS, MEE_CHAIN_SUPPLY_ABI } from "../constants";
 
-const { write: claimTokens, isLoading: isClaiming } = useContractWrite(claimConfig);
+const MiningPage: React.FC = () => {
+  const { t } = useTranslation();
+  const { triggerCelebration } = useCelebration();
+  const { address, isConnected } = useAccount(); // ดึง address มาใช้
+  const { connectAsync, connectors } = useConnect();
+  const { isMining, minedAmount, hashRate, logs, setIsMining, setLogs } = useMining();
 
-    const MiningPage: React.FC = () => {
-      const { t } = useTranslation();
-      const { triggerCelebration } = useCelebration();
-      const { address, isConnected } = useAccount(); // ดึง address มาใช้
-      const { connectAsync, connectors } = useConnect();
-      const { isMining, minedAmount, hashRate, logs, setIsMining, setLogs } = useMining();
+  const logsRef = useRef<HTMLDivElement>(null);
 
-      const logsRef = useRef<HTMLDivElement>(null);
+  // 1. เตรียม Config สำหรับการ Claim
+  const { config: claimConfig } = usePrepareContractWrite({
+    address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
+    abi: MEE_CHAIN_SUPPLY_ABI,
+    functionName: 'confirmReplay', 
+    args: [address || "0x0000000000000000000000000000000000000000", BigInt(Math.floor(minedAmount * 10**18))],
+    enabled: !!isConnected && minedAmount > 0,
+  });
 
-      // 1. เตรียม Config สำหรับการ Claim (ต้องอยู่ในนี้)
-      const { config: claimConfig } = usePrepareContractWrite({
-        address: MEE_CHAIN_SUPPLY_ADDRESS as `0x${string}`,
-        abi: MEE_CHAIN_SUPPLY_ABI,
-        functionName: 'confirmReplay', 
-        args: [address || "0x0", BigInt(Math.floor(minedAmount * 10**18))],
-        enabled: isConnected && minedAmount > 0,
-      });
-
-      // 2. สร้างฟังก์ชัน Write
-      const { write: claimTokens, isLoading: isClaiming } = useContractWrite({
-        ...claimConfig,
-        onSuccess() {
-          triggerCelebration("💰 Claim Successful!");
-          setLogs(prev => [`[System] Successfully claimed ${minedAmount.toFixed(6)} MCB`, ...prev]);
-        },
-        onError(err) {
-          console.error("Claim failed", err);
-          triggerCelebration("❌ Claim Failed!");
-        }
-      });
+  // 2. สร้างฟังก์ชัน Write
+  const { write: claimTokens, isLoading: isClaiming } = useContractWrite({
+    ...claimConfig,
+    onSuccess() {
+      triggerCelebration("💰 Claim Successful!");
+      setLogs(prev => [`[System] Successfully claimed ${minedAmount.toFixed(6)} MCB`, ...prev]);
+    },
+    onError(err) {
+      console.error("Claim failed", err);
+      triggerCelebration("❌ Claim Failed!");
+    }
+  });
 
   const toggleMining = async () => {
       if (!isConnected) {

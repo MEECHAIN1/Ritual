@@ -1,13 +1,19 @@
-import { createPublicClient, http } from 'viem';
-import { meechain } from './constants/chains';
+import { createPublicClient, http, defineChain } from 'viem';
 
-// Export meechain ออกไปด้วยเพื่อให้ไฟล์อื่น (wagmi.ts) ใช้งานได้
-export { meechain };
+export const ritualchain = defineChain({
+  id: 31337,
+  name: "RitualChain",
+  nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
+  rpcUrls: { 
+    default: { http: ["http://127.0.0.1:8545"] } 
+  },
+  testnet: true,
+});
 
-const PRIMARY_RPC = "https://127.0.0.1:8545";
+const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "http://127.0.0.1:8545";
 
 export const client = createPublicClient({
-  chain: RitualChain,
+  chain: ritualchain,
   transport: http(PRIMARY_RPC, {
     timeout: 10000,
     retryCount: 3,
