@@ -1,16 +1,16 @@
 import { createPublicClient, http, defineChain } from 'viem';
 
 export const ritualchain = defineChain({
-  id: 31337,
+  id: 1337,
   name: "RitualChain",
   nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
   rpcUrls: { 
-    default: { http: ["http://127.0.0.1:8545"] } 
+    default: { http: ["https://ritual-chain--praphaprawanta.replit.app"] } 
   },
   testnet: true,
 });
 
-const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "http://127.0.0.1:8545";
+const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app";
 
 export const client = createPublicClient({
   chain: ritualchain,

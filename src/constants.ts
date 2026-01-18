@@ -1,4 +1,4 @@
-import { ChainMap } from './types';
+import { ChainMap } from '../types';
 
 export const ERC20_ABI = [
   "function name() view returns (string)",

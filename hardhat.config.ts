@@ -11,7 +11,7 @@ const config: HardhatUserConfig = {
       chainId: 1337
     },
     ritual: {
-      url: process.env.VITERPCURL || "http://127.0.0.1:8545",
+      url: process.env.VITERPCURL || "https://ritual-chain--praphaprawanta.replit.app",
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
     sepolia: {
