@@ -23,7 +23,7 @@ const Navbar: React.FC = () => {
           <div className="relative">
             <div className="absolute inset-0 bg-meebot-accent/20 blur-lg rounded-full animate-pulse group-hover:bg-meebot-accent/40"></div>
             <img 
-              src="/assets/logo.png" 
+              src="/images/logo.png" 
               alt="MeeChain Logo" 
               className="w-10 h-10 md:w-12 md:h-12 object-contain relative transition-transform group-hover:scale-110 group-hover:rotate-6"
             />

@@ -41,7 +41,7 @@ const App: React.FC = () => {
           <div className="absolute -inset-8 border border-meebot-highlight/20 rounded-full animate-[ping_4s_linear_infinite]"></div>
           <div className="relative animate-[bounce_2s_ease-in-out_infinite]">
             <img 
-              src="/assets/logo.png" 
+              src="/images/logo.png" 
               alt="MeeChain Logo" 
               className="w-48 h-48 md:w-64 md:h-64 object-contain drop-shadow-[0_0_30px_rgba(255,137,6,0.5)]"
             />

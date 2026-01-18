@@ -99,7 +99,7 @@ const MiningPage: React.FC = () => {
                         {/* MeeChain Brand Image */}
                         <div className="flex justify-center mb-4 relative z-10">
                             <div className={`transition-all duration-1000 ${isMining ? 'scale-110 drop-shadow-[0_0_20px_rgba(255,137,6,0.4)]' : 'opacity-80'}`}>
-                                <img src="/assets/logo.png" className={`w-24 h-24 object-contain ${isMining ? 'animate-[bounce_2s_ease-in-out_infinite]' : ''}`} alt="MeeChain Miner" />
+                                <img src="/images/logo.png" className={`w-32 h-32 object-contain ${isMining ? 'animate-[bounce_2s_ease-in-out_infinite]' : ''}`} alt="MeeChain Miner" />
                             </div>
                         </div>
                         {/* Background Pulse when mining */}
