@@ -73,7 +73,7 @@ export const CHAINS: ChainMap = {
     name: "Local Node",
     rpc: "http://127.0.0.1:8545",
     symbol: "MCB",
-    chainId: 31337
+    chainId: 1337
   },
   mintme: { 
     name: "MintMe", 
