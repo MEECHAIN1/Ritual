@@ -71,7 +71,7 @@ export const MINTME_PUBLIC_KEY = import.meta.env.VITE_MINTME_PUBLIC_KEY || "";
 export const CHAINS: ChainMap = {
   local: {
     name: "Local Node",
-    rpc: "http://127.0.0.1:8545",
+    rpc: "https://ritual-chain--praphaprawanta.replit.app",
     symbol: "MCB",
     chainId: 1337
   },

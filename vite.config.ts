@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 import tsconfigPaths from "vite-tsconfig-paths";
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
+const VITE_RITUAL_RPC_URL = process.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app/rpc";
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -39,9 +41,11 @@ export default defineConfig(({ mode }) => {
       }
     },
     build: {
-      sourcemap: false,
+      sourcemap: false,       // ปิดเพื่อลดภาระ RAM
+      minify: 'esbuild',      // esbuild เร็วและกิน RAM น้อยกว่า terser
       rollupOptions: {
-        output: {
+        cache: false,         // ไม่ใช้ cache เพื่อประหยัดพื้นที่จัดเก็บชั่วคราว
+         output: {
           manualChunks: (id) => {
             if (id.includes('node_modules')) {
               if (id.includes('@reown') || id.includes('@rainbow-me') || id.includes('wagmi')) {
