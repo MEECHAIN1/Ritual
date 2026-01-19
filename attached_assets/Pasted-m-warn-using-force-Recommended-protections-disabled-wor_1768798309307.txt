@@ -1,0 +1,40 @@
+m warn using --force Recommended protections disabled.
+~/workspace$ p^[[200~npm install --save-dev ethers@latest @nomicfoundation/hardhat-ethers@latest @nomicfoundation/hardhat-toolbox@latest --legacy-peer-deps
+npm install --save-dev ethers@latest @nomicfoundation/hardhat-ethers@latest @nomicfoundation/hardhat-toolbox@latest --legacy-peer-depsbash: pnpm: command not found
+~/workspace$ ~pnpm install --save-dev ethers@latest @nomicfoundation/hardhat-ethers@latest @nomicfoundation/hardhat-toolbox@latest --legacy-peer-deps
+npm install --save-dev ethers@latest @nomicfoundation/hardhat-ethers@latest @nomicfoundation/hardhat-toolbox@latest --legacy-peer-depsbash: pnpm: command not found
+bash: ~pnpm: command not found
+npm warn "pnpm:" is being parsed as a normal command line argument.
+npm warn Unknown cli config "" (legacy-peer-depsbash:). This will stop working in the next major version of npm.
+npm error code EUNSUPPORTEDPROTOCOL
+npm error Unsupported URL Type "pnpm:": pnpm:
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-01-19T04_46_26_154Z-debug-0.log
+~/workspace$ pnpx hardhat clean
+Packages: +60
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 86, reused 60, downloaded 0, added 60, done
+╭ Warning ───────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                            │
+│   Ignored build scripts: esbuild@0.27.2.                                                   │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.   │
+│                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────╯
+Error HHE22: Trying to use a non-local installation of Hardhat, which is not supported.
+
+Please install Hardhat locally using pnpm, npm or yarn, and try again.
+
+For more info go to https://hardhat.org/HHE22 or run Hardhat with --show-stack-traces
+~/workspace$ npx hardhat run deploy_meebot.js --network ritual
+An unexpected error occurred:
+
+TypeError: Class extends value undefined is not a constructor or null
+    at Object.<anonymous> (/home/runner/workspace/node_modules/.pnpm/@nomicfoundation+hardhat-ethers@3.1.3_ethers@5.8.0_bufferutil@4.1.0_utf-8-validate@5.0._da6c049ffc055e164b184bd02d8f78e7/node_modules/@nomicfoundation/hardhat-ethers/src/internal/errors.ts:3:41)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1504:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (/home/runner/workspace/node_modules/.pnpm/@nomicfoundation+hardhat-ethers@3.1.3_ethers@5.8.0_bufferutil@4.1.0_utf-8-validate@5.0._da6c049ffc055e164b184bd02d8f78e7/node_modules/@nomicfoundation/hardhat-ethers/src/internal/helpers.ts:10:1)

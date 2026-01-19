@@ -1,68 +1,37 @@
-import hre from "hardhat";
-import * as fs from "fs";
-import * as path from "path";
-import { fileURLToPath } from 'url';
+const hre = require("hardhat");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
+/**
+ * สคริปต์สำหรับ Deploy MeeChainToken
+ * วิธีรัน: npx hardhat run scripts/deploy.js --network <network-name>
+ */
 async function main() {
-  const { ethers } = hre as any;
-  const [deployer] = await ethers.getSigners();
-  console.log("⚡ Deploying contracts with account:", deployer.address);
+  console.log("กำลังเริ่มกระบวนการ Deploy...");
 
-  // 1. Deploy MeeToken (MCB)
-  const MeeToken = await ethers.getContractFactory("MeeToken");
-  const meeToken = await MeeToken.deploy();
-  await meeToken.waitForDeployment();
-  const meeTokenAddress = await meeToken.getAddress();
-  console.log("💎 MeeToken (MCB) deployed to:", meeTokenAddress);
+  // รับข้อมูล Account ที่จะใช้ Deploy
+  const [deployer] = await hre.ethers.getSigners();
+  console.log("Deploying contracts ด้วยบัญชี:", deployer.address);
 
-  // 2. Deploy MeeBotNFT
-  const MeeBotNFT = await ethers.getContractFactory("MeeBotNFT");
-  const nft = await MeeBotNFT.deploy();
-  await nft.waitForDeployment();
-  const nftAddress = await nft.getAddress();
-  console.log("🪄 MeeBotNFT deployed to:", nftAddress);
+  // โหลด Contract Factory
+  const MeeChainToken = await hre.ethers.getContractFactory("MeeChainToken");
 
-  // 3. Deploy MeeBotStaking
-  const MeeBotStaking = await ethers.getContractFactory("MeeBotStaking");
-  const staking = await MeeBotStaking.deploy(meeTokenAddress, nftAddress);
-  await staking.waitForDeployment();
-  const stakingAddress = await staking.getAddress();
-  console.log("⚡ MeeBotStaking deployed to:", stakingAddress);
+  // สั่ง Deploy
+  const token = await MeeChainToken.deploy();
 
-  // 🔮 Export addresses to .env (Mock implementation for Node environment)
-  // In a real environment, you might use dotenv to manage this more robustly
-  const envPath = path.resolve(__dirname, "../.env");
-  
-  if (fs.existsSync(envPath)) {
-      let envContent = fs.readFileSync(envPath, "utf8");
-      
-      const updateEnvVar = (key: string, value: string) => {
-        const regex = new RegExp(`${key}=.*`);
-        if (regex.test(envContent)) {
-            envContent = envContent.replace(regex, `${key}=${value}`);
-        } else {
-            envContent += `\n${key}=${value}`;
-        }
-      }
+  // รอให้การ Deploy สำเร็จ
+  await token.waitForDeployment();
 
-      updateEnvVar("VITE_NFT_CONTRACT_ADDRESS", nftAddress);
-      updateEnvVar("VITE_STAKING_CONTRACT_ADDRESS", stakingAddress);
-      updateEnvVar("VITE_TOKEN_CONTRACT_ADDRESS", meeTokenAddress);
-      
-      fs.writeFileSync(envPath, envContent);
-      console.log("✨ Updated .env with new contract addresses");
-  } else {
-      console.log("⚠️ .env file not found. Please manually update addresses in src/constants/addresses.ts");
-      console.log(`VITE_NFT_CONTRACT_ADDRESS=${nftAddress}`);
-      console.log(`VITE_STAKING_CONTRACT_ADDRESS=${stakingAddress}`);
-      console.log(`VITE_TOKEN_CONTRACT_ADDRESS=${meeTokenAddress}`);
-  }
+  const tokenAddress = await token.getAddress();
+
+  console.log("-----------------------------------------------");
+  console.log("MeeChainToken ถูก Deploy สำเร็จแล้ว!");
+  console.log("Contract Address:", tokenAddress);
+  console.log("-----------------------------------------------");
 }
 
-main().catch((error) => {
-  console.error(error);
-  (process as any).exit(1);
-});
+// จัดการ Error ที่อาจเกิดขึ้น
+main()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

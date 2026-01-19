@@ -1,10 +1,7 @@
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox"; // แนะนำให้ใช้ toolbox เพื่อความครบเครื่อง
-import * as dotenv from "dotenv";
+require("@nomicfoundation/hardhat-toolbox");
+require("dotenv").config();
 
-dotenv.config();
-
-const config: HardhatUserConfig = {
+module.exports = {
   solidity: {
     version: "0.8.20",
     settings: {
@@ -16,10 +13,10 @@ const config: HardhatUserConfig = {
   },
   networks: {
     hardhat: {
-      chainId: 31337 // ปรับให้ตรงกับ Frontend
+      chainId: 1337 
     },
     ritual: {
-      url: process.env.VITERPCURL || "https://ritual-chain--praphaprawanta.replit.app",
+      url: process.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app",
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
     sepolia: {
@@ -28,8 +25,6 @@ const config: HardhatUserConfig = {
     }
   },
   etherscan: {
-    apiKey: process.env.ETHERSCANAPIKEY,
+    apiKey: process.env.ETHERSCAN_API_KEY,
   },
 };
-
-export default config;

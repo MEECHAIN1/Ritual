@@ -20,9 +20,9 @@ export default defineConfig(({ mode }) => {
       port: 5000,
       strictPort: true,
       allowedHosts: [
-        '5617d570-5529-4af4-a094-326f4dc0a7a7-00-2l6ggkxwpanxa.pike.replit.dev', // URL เฉพาะกิจปัจจุบัน
-        '.replit.dev',   // อนุญาตทุก URL ที่ลงท้ายด้วย .replit.dev
-        '.replit.app'    // อนุญาตทุก URL ที่ลงท้ายด้วย .replit.app (เผื่อไว้)
+        '5617d570-5529-4af4-a094-326f4dc0a7a7-00-2l6ggkxwpanxa.pike.replit.dev',
+        '.replit.dev', 
+        '.replit.app'
       ],
       watch: {
         ignored: [
@@ -34,7 +34,6 @@ export default defineConfig(({ mode }) => {
         ]
       },
     },
-    // อย่าลืมเพิ่มในส่วน preview ด้วยครับ เผื่อคุณรัน npm run preview
     preview: {
       host: true,
       port: 5000,
@@ -44,7 +43,7 @@ export default defineConfig(({ mode }) => {
       ]
     },
     optimizeDeps: {
-      esbuildOptions: { // แก้พจน์จาก esbuildOption เป็น esbuildOptions
+      esbuildOptions: {
         define: {
           global: 'globalThis'
         }
@@ -52,7 +51,6 @@ export default defineConfig(({ mode }) => {
       include: ['buffer', 'process', 'react', 'react-dom', 'wagmi', 'viem']
     },
     define: {
-      // ป้องกัน Error จาก Library บางตัวที่เรียกใช้ process.env
       'process.env': env,
       'global': 'globalThis'
     },
