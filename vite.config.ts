@@ -6,7 +6,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  
+
   return {
     plugins: [
       react(),
@@ -19,42 +19,23 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: 5000,
       strictPort: true,
-      allowedHosts: [
-        '5617d570-5529-4af4-a094-326f4dc0a7a7-00-2l6ggkxwpanxa.pike.replit.dev',
-        '.replit.dev', 
-        '.replit.app'
-      ],
+      allowedHosts: ['.replit.dev', '.replit.app'],
       watch: {
-        ignored: [
-          '**/node_modules/**',
-          '**/.local/**',
-          '**/.cache/**',
-          '**/dist/**',
-          '**/.pnpm/**'
-        ]
+        ignored: ['**/node_modules/**', '**/dist/**', '**/.pnpm/**'],
       },
     },
-preview: {
-    host: '0.0.0.0', // สำคัญมาก: ต้องระบุเป็น 0.0.0.0
-    port: 4173,
-    strictPort: true,
-    allowedHosts: ['.replit.dev', '.replit.app']
-  }
+    // ย้าย optimizeDeps มาไว้ในระดับเดียวกับ server
     optimizeDeps: {
       esbuildOptions: {
         define: {
           global: 'globalThis'
         }
       },
-      include: ['buffer', 'process', 'react', 'react-dom', 'wagmi', 'viem']
-    },
-    define: {
-      'process.env': env,
-      'global': 'globalThis'
+      include: ['buffer', 'process', 'react', 'react-dom', 'wagmi', 'viem'],
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, 'src')
+        '@': path.resolve(__dirname, 'src'),
       }
     },
     build: {
@@ -72,5 +53,5 @@ preview: {
         }
       }
     }
-  }; // ปิด Return Object
+  }; // ปิด Return Object ให้ถูกต้อง
 });

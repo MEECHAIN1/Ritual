@@ -13,8 +13,9 @@ module.exports = {
   },
   networks: {
     ritual: {
-      url: process.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app",
+      url: RITUAL_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app/rpc";
+      chainId: 1337, // ตรวจสอบให้ตรงกับ Chain ID ของ Ritual ที่คุณใช้
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     }
   }
-};
+}
