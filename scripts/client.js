@@ -9,8 +9,8 @@ export const ritualChain = defineChain({
   name: 'RitualChain',
   nativeCurrency: { name: 'MeeChain', symbol: 'MCB', decimals: 18 },
   rpcUrls: {
-    default: { http: [RPC] },
-    public: { http: [RPC] },
+    default: { http: ['https://ritual-chain--praphaprawanta.replit.app'] },
+    public: { http: ['https://ritual-chain--praphaprawanta.replit.app'] },
   },
   testnet: true,
 });
@@ -18,7 +18,7 @@ export const ritualChain = defineChain({
 export const wagmiClient = createConfig({
   chains: [ritualChain, mainnet, bsc],
   transports: {
-    [rituaChain.id]: http(),
+    [rituaChain.id]: http("https://5617d570-5529-4af4-a094-326f4dc0a7a7-00-2l6ggkxwpanxa.pike.replit.dev"),
     [mainnet.id]: http(),
     [bsc.id]: http(),
   },

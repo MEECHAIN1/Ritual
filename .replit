@@ -1,10 +1,11 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-22"]
 
 [nix]
 channel = "stable-25_05"
 packages = ["glibcLocales", "psmisc", "python312Packages.databricks-cli", "unzip"]
 
 [workflows]
+runButton = "pnpm run dev"
 
 [[workflows.workflow]]
 name = "App Server"
@@ -15,7 +16,7 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev -- --host --port 5000 --strictPort"
+args = "pnpm run dev -- --host --port 5000 --strictPort"
 waitForPort = 3000
 
 [[workflows.workflow]]
@@ -53,10 +54,14 @@ externalPort = 3000
 
 [[ports]]
 localPort = 5000
-externalPort = 80
+externalPort = 3003
 
 [[ports]]
 localPort = 8545
+externalPort = 80
+
+[[ports]]
+localPort = 9545
 externalPort = 3002
 
 [deployment]

@@ -1,6 +1,13 @@
 require("@nomicfoundation/hardhat-toolbox");
-require("dotenv").config();
+const dotenv = require("dotenv");
 
+// โหลดค่าจากไฟล์ .env หรือ Secrets
+dotenv.config();
+
+const rpcUrl = process.env.VITERPCURL || "https://ritual-chain--praphaprawanta.replit.app";
+const privateKey = process.env.PRIVATE_KEY;
+
+/** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: {
     version: "0.8.24",
@@ -9,13 +16,16 @@ module.exports = {
         enabled: true,
         runs: 200,
       },
+      // สำคัญมากสำหรับ Ritual และ Layer 2 อื่นๆ
+      evmVersion: "paris" 
     },
   },
   networks: {
     ritual: {
-      url: VITE_RITUAL_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app/rpc"
-      chainId: 31337, // ตรวจสอบให้ตรงกับ Chain ID ของ Ritual ที่คุณใช้
-      accounts: process.env.VITE_PRIVATE_KEY ? [process.env.VITE_PRIVATE_KEY] : [],
+      url: rpcUrl,
+      accounts: privateKey ? [privateKey] : [],
+      // Chain ID สำหรับ Ritual มักจะเป็น 1337 หรือตามที่ Provider กำหนด
+      chainId: 1337 
     }
   }
-}
+};

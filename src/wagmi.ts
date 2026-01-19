@@ -24,7 +24,8 @@ export const config = createConfig({
     [ritualChain.id]: fallback([
       http(PRIMARY_RPC),               // ลำดับ 1: Replit Proxy
       http("https://rpc.meechain.io"),   // ลำดับ 2: Public RPC
-      http("http://127.0.0.1:8545"),     // ลำดับ 3: Local (กรณีรันเครื่องตัวเอง)
+      http("http://127.0.0.1:8545"), 
+      http("https://ritual-chain--praphaprawanta.replit.app"),   // ลำดับ 3: Local (กรณีรันเครื่องตัวเอง)
     ], { rank: true }), 
     [mainnet.id]: http(),
     [bsc.id]: http(),

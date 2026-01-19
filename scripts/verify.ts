@@ -93,7 +93,7 @@ async function main() {
     }
   };
 
-  await verifyContract("MeeToken", "🪙", meeTokenAddress);
+  await verifyContract("MeeToken", "Ⓜ", meeTokenAddress);
   await verifyContract("MeeBotNFT", "🤖", nftAddress);
   await verifyContract("MeeBotStaking", "🥩", stakingAddress, [meeTokenAddress, nftAddress]);
 

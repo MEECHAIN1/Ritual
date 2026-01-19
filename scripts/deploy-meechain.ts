@@ -123,7 +123,7 @@ async function main() {
 
   // 2. บันทึก JSON Deployment Info (เหมือนในสคริปต์เดิมของคุณ)
   const deploymentInfo = {
-    network: 'MCB',
+    network: 'RitualChain',
     timestamp: new Date().toISOString(),
     deployer: deployer.address,
     contracts: {

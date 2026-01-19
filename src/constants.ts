@@ -89,8 +89,8 @@ export const CHAINS: ChainMap = {
     rpc: `https://bnb-mainnet.g.alchemy.com/v2/${import.meta.env.VITE_ALCHEMY_API_KEY || ""}`,
     symbol: "BNB",
     chainId: 56,
-    contract: MEE_CHAIN_SUPPLY_ADDRESS,
-    token: MEE_TOKEN_ADDRESS_BNB
+    contract: MCB_CHAIN_SUPPLY_ADDRESS,
+    token: MCB_TOKEN_ADDRESS_BNB
   },
   shape: {
     name: "Shape Mainnet",
