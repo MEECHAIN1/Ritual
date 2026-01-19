@@ -34,14 +34,12 @@ export default defineConfig(({ mode }) => {
         ]
       },
     },
-    preview: {
-      host: true,
-      port: 5000,
-      allowedHosts: [
-        '.replit.dev',
-        '.replit.app'
-      ]
-    },
+preview: {
+    host: '0.0.0.0', // สำคัญมาก: ต้องระบุเป็น 0.0.0.0
+    port: 4173,
+    strictPort: true,
+    allowedHosts: ['.replit.dev', '.replit.app']
+  }
     optimizeDeps: {
       esbuildOptions: {
         define: {
