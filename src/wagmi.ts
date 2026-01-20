@@ -3,7 +3,7 @@ import { mainnet, bsc } from 'wagmi/chains';
 import { defineChain, createPublicClient } from 'viem';
 
 // 1. ดึง RPC จาก ENV หรือใช้ค่า Default จาก Replit
-const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "https://ritual-chain--praphaprawanta.replit.app";
+const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "tan-familiar-impala-721.mypinata.cloud";
 
 // 2. กำหนด Chain (ใช้ ID 1337 ตามที่ Hardhat Node คุณตั้งค่าไว้)
 export const ritualChain = defineChain({
