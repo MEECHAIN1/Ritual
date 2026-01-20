@@ -26,7 +26,7 @@ export const RitualFaucet = () => {
       const funderAccount = privateKeyToAccount(LOCAL_FUNDER_KEY as `0x${string}`);
       
 
-      const rpcUrl = ritualChain.rpcUrls.default.http[0];
+      const rpcUrl = "http://127.0.0.1:8080";
       
       const funderClient = createWalletClient({
         account: funderAccount,
