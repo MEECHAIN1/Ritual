@@ -3,7 +3,7 @@ import { useAccount, useWriteContract, useReadContract } from "wagmi";
 import { parseUnits, formatUnits } from "viem";
 import { MeeBotStakingAbi } from "../abi/MeeBotStaking";
 import { ERC20Abi } from "../abi/ERC20";
-import { CONTRACT_ADDRESSES } from "../constants/addresses";
+import { CONTRACT_ADDRESSES } from "../contracts/addresses";
 import { useCelebration } from "../context/CelebrationContext";
 import { useTranslation } from "../utils/TranslationProvider";
 import { playStakeSound, playUnstakeSound, playClaimSound } from "../utils/sounds";
@@ -15,24 +15,21 @@ const StakingPage: React.FC = () => {
   const [amount, setAmount] = useState("");
   const { t } = useTranslation();
   
-  // Read Staked Balance
-  const { data: balanceData } = useReadContract({
+  const { data: balanceData, refetch: refetchBalance } = useReadContract({
     address: CONTRACT_ADDRESSES.MeeBotStaking as `0x${string}`,
     abi: MeeBotStakingAbi,
     functionName: "balanceOf",
     args: address ? [address] : undefined,
   });
 
-  // Read Rewards
-  const { data: rewardsData } = useReadContract({
+  const { data: rewardsData, refetch: refetchRewards } = useReadContract({
     address: CONTRACT_ADDRESSES.MeeBotStaking as `0x${string}`,
     abi: MeeBotStakingAbi,
     functionName: "earnedRewards",
     args: address ? [address] : undefined,
   });
 
-  // Read Allowance
-  const { data: allowanceData } = useReadContract({
+  const { data: allowanceData, refetch: refetchAllowance } = useReadContract({
     address: CONTRACT_ADDRESSES.MeeToken as `0x${string}`,
     abi: ERC20Abi,
     functionName: "allowance",
@@ -49,6 +46,8 @@ const StakingPage: React.FC = () => {
         address: CONTRACT_ADDRESSES.MeeBotStaking as `0x${string}`,
         abi: MeeBotStakingAbi,
         functionName: "claimRewards",
+        chain: undefined,
+        account: address,
       });
       playClaimSound(); // 🔊 Sound
       triggerCelebration(t("celebration.claim.success"));
@@ -70,6 +69,8 @@ const StakingPage: React.FC = () => {
                 abi: ERC20Abi,
                 functionName: "approve",
                 args: [CONTRACT_ADDRESSES.MeeBotStaking, amountWei],
+                chain: undefined,
+                account: address,
             });
              triggerCelebration("✅ Approved! Click Stake again.");
              refetchAllowance();
@@ -80,7 +81,9 @@ const StakingPage: React.FC = () => {
             address: CONTRACT_ADDRESSES.MeeBotStaking as `0x${string}`,
             abi: MeeBotStakingAbi,
             functionName: "stake",
-            args: [amountWei]
+            args: [amountWei],
+            chain: undefined,
+            account: address,
         });
         playStakeSound(); // 🔊 Sound
         triggerCelebration(t("celebration.stake.success"));
@@ -98,7 +101,9 @@ const StakingPage: React.FC = () => {
             address: CONTRACT_ADDRESSES.MeeBotStaking as `0x${string}`,
             abi: MeeBotStakingAbi,
             functionName: "unstake",
-            args: [parseUnits(amount, 18)]
+            args: [parseUnits(amount, 18)],
+            chain: undefined,
+            account: address,
         });
         playUnstakeSound(); // 🔊 Sound
         triggerCelebration(t("celebration.unstake.success"));

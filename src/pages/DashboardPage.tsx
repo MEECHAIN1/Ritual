@@ -5,7 +5,7 @@ import { usePublicClient, useReadContract } from "wagmi";
 import { formatUnits } from "viem";
 import { MeeBotNFTAbi } from "../abi/MeeBotNFT";
 import { ERC20Abi } from "../abi/ERC20";
-import { CONTRACT_ADDRESSES } from "../constants/addresses";
+import { CONTRACT_ADDRESSES } from "../contracts/addresses";
 import { getGatewayUrl, getMeeBotImageUrl } from "../utils/ipfs";
 import AvatarCustomizer from "../components/AvatarCustomizer";
 

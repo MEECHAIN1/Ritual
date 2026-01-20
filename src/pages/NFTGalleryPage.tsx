@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { getMeeBotImageUrl, getGatewayUrl } from "../utils/ipfs";
 import { useTranslation } from "../utils/TranslationProvider";
 import { usePublicClient } from "wagmi";
-import { CONTRACT_ADDRESSES } from "../constants/addresses";
+import { CONTRACT_ADDRESSES } from "../contracts/addresses";
 import { MeeBotNFTAbi } from "../abi/MeeBotNFT";
 
 const NFTGalleryPage: React.FC = () => {

@@ -3,7 +3,7 @@ import { useWatchContractEvent } from "wagmi";
 import { formatUnits } from "viem";
 import { MeeBotNFTAbi } from "../abi/MeeBotNFT";
 import { MeeBotStakingAbi } from "../abi/MeeBotStaking";
-import { CONTRACT_ADDRESSES } from "../constants/addresses";
+import { CONTRACT_ADDRESSES } from "../contracts/addresses";
 import { useCelebration } from "../context/CelebrationContext";
 
 interface LogEntry {
@@ -65,13 +65,13 @@ const EventLogPage: React.FC = () => {
   useWatchContractEvent({
     address: CONTRACT_ADDRESSES.MeeBotNFT as `0x${string}`,
     abi: MeeBotNFTAbi,
-    eventName: "Approval",
+    eventName: "Transfer",
     onLogs(events: any[]) {
       events.forEach(e => {
         if(!e.args) return;
-        addLog("Approval", "🔐", {
-           owner: e.args.owner,
-           approved: e.args.approved,
+        addLog("Transfer", "🔐", {
+           from: e.args.from,
+           to: e.args.to,
            tokenId: e.args.tokenId?.toString()
         });
       });
