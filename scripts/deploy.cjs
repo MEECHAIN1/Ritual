@@ -107,8 +107,8 @@ async function main() {
     network: networkName,
     chainId: (await ethers.provider.getNetwork()).chainId.toString(),
     contracts: {
-      mcb: { address: mcbAddress, abi: (await hre.artifacts.readArtifact("MeeBotMining")).abi },
-      portal: { address: portalAddress, abi: (await hre.artifacts.readArtifact("NeonovaPortal")).abi }
+      nft: { address: nftAddress, abi: (await hre.artifacts.readArtifact("MeeBotNFT")).abi },
+      staking: { address: stakingAddress, abi: (await hre.artifacts.readArtifact("MeeBotStaking")).abi }
     },
     rpcUrl: rpcUrl,
     deployedAt: new Date().toISOString()
