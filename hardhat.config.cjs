@@ -23,9 +23,12 @@ module.exports = {
   networks: {
     ritual: {
       url: rpcUrl,
-      accounts: privateKey ? [privateKey] : [],
-      // Chain ID สำหรับ Ritual มักจะเป็น 1337 หรือตามที่ Provider กำหนด
+      accounts: (privateKey && privateKey.length >= 64) ? [privateKey.startsWith("0x") ? privateKey : `0x${privateKey}`] : [],
       chainId: 1337 
+    },
+    localhost: {
+      url: "http://127.0.0.1:8080",
+      chainId: 31337
     }
   }
 };

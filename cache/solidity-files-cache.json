@@ -952,6 +952,84 @@
       "artifacts": [
         "ReentrancyGuard"
       ]
+    },
+    "/home/runner/workspace/contracts/MeeBotNFT.sol": {
+      "lastModificationDate": 1768902194726,
+      "contentHash": "ca2a323e87a5f1147876da9bc7226f99",
+      "sourceName": "contracts/MeeBotNFT.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+        "@openzeppelin/contracts/access/Ownable.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "MeeBotNFT"
+      ]
+    },
+    "/home/runner/workspace/contracts/MeeBotStaking.sol": {
+      "lastModificationDate": 1768902194740,
+      "contentHash": "3050652190ca655bc63f5cda4edb661c",
+      "sourceName": "contracts/MeeBotStaking.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+        "@openzeppelin/contracts/access/Ownable.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "MeeBotStaking"
+      ]
     }
   }
 }

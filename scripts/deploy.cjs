@@ -82,21 +82,21 @@ async function main() {
   // --- [STAGE 2: DEPLOYMENT] ---
   console.log("\n🛠️  STAGE 2: Invoking Smart Contracts...");
 
-  // 1. Deploy MeeBotMining (MCB Token)
-  const MeeBotMining = await ethers.getContractFactory("MeeBotMining");
-  console.log("⏳ Deploying MeeBotMining...");
-  const mcb = await MeeBotMining.deploy();
-  await mcb.waitForDeployment();
-  const mcbAddress = await mcb.getAddress();
-  console.log(`✅ MCB Token deployed at: ${mcbAddress}`);
+  // 1. Deploy MeeBotNFT
+  const MeeBotNFT = await ethers.getContractFactory("MeeBotNFT");
+  console.log("⏳ Deploying MeeBotNFT...");
+  const nft = await MeeBotNFT.deploy();
+  await nft.waitForDeployment();
+  const nftAddress = await nft.getAddress();
+  console.log(`✅ MeeBotNFT deployed at: ${nftAddress}`);
 
-  // 2. Deploy NeonovaPortal (NFT)
-  const NeonovaPortal = await ethers.getContractFactory("NeonovaPortal");
-  console.log("⏳ Deploying NeonovaPortal...");
-  const portal = await NeonovaPortal.deploy(mcbAddress);
-  await portal.waitForDeployment();
-  const portalAddress = await portal.getAddress();
-  console.log(`✅ NeonovaPortal deployed at: ${portalAddress}`);
+  // 2. Deploy MeeBotStaking
+  const MeeBotStaking = await ethers.getContractFactory("MeeBotStaking");
+  console.log("⏳ Deploying MeeBotStaking...");
+  const staking = await MeeBotStaking.deploy(nftAddress);
+  await staking.waitForDeployment();
+  const stakingAddress = await staking.getAddress();
+  console.log(`✅ MeeBotStaking deployed at: ${stakingAddress}`);
 
   // --- [STAGE 3: ARTIFACTS] ---
   console.log("\n📝 STAGE 3: Recording Artifacts for Web App...");
