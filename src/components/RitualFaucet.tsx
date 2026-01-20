@@ -30,7 +30,7 @@ export const RitualFaucet = () => {
       
       const funderClient = createWalletClient({
         account: funderAccount,
-        chain: ritualChain as Chain,
+        chain: ritualChain,
         transport: http(rpcUrl)
       });
 
