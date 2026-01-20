@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: 5000,
       strictPort: true,
-      allowedHosts: ['.replit.dev', '.replit.app'],
+      allowedHosts: true,
       watch: {
         ignored: [
           '**/node_modules/**',
