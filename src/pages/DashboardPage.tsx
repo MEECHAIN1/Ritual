@@ -72,6 +72,8 @@ const DashboardPage: React.FC = () => {
   useEffect(() => {
     if (!client) return;
     
+    let interval: NodeJS.Timeout;
+
     const fetchLogs = async () => {
         try {
             // Safe event lookup
@@ -89,13 +91,15 @@ const DashboardPage: React.FC = () => {
                 }),
             ]);
             
-            setRitualCount((nftLogs?.length || 0) + (stakingLogs?.length || 0));
+            setRitualCount(prev => {
+                const newCount = (nftLogs?.length || 0) + (stakingLogs?.length || 0);
+                return prev !== newCount ? newCount : prev;
+            });
 
             if (!nftLogs) return;
 
             // Parse NFT Logs to get Metadata
             const bots = await Promise.all(nftLogs.map(async (log: any) => {
-                // Defensive check: Ensure log, args, and tokenId exist before accessing .toString()
                 if (!log || !log.args || log.args.tokenId == null) return null;
                 
                 try {
@@ -109,7 +113,6 @@ const DashboardPage: React.FC = () => {
                         image: ""
                     };
 
-                    // Check if URI is an IPFS link
                     if (rawUri && rawUri.startsWith("ipfs://")) {
                         const metadataUrl = getGatewayUrl(rawUri);
                         const res = await fetch(metadataUrl);
@@ -117,21 +120,23 @@ const DashboardPage: React.FC = () => {
                             const metadata = await res.json();
                             botData.name = metadata.name || botData.name;
                             botData.description = metadata.description || botData.description;
-                            
                             if (metadata.image) {
                                 botData.image = getMeeBotImageUrl(metadata.image);
                             }
                         }
                     }
-
                     return botData;
                 } catch (err) {
-                    console.warn("Skipping invalid log", err);
                     return null;
                 }
             }));
 
-            setMyMeeBots(bots.filter(b => b !== null));
+            setMyMeeBots(prev => {
+                const filtered = bots.filter(b => b !== null);
+                if (prev.length !== filtered.length) return filtered;
+                // Shallow compare if needed, but length is a good start to break loops
+                return prev;
+            });
 
         } catch (e) {
             console.error("Failed to fetch logs", e);
@@ -139,6 +144,8 @@ const DashboardPage: React.FC = () => {
     };
     
     fetchLogs();
+    interval = setInterval(fetchLogs, 15000);
+    return () => clearInterval(interval);
   }, [client]);
 
   const formattedTvl = tvl ? formatUnits(tvl as bigint, 18) : "0";
