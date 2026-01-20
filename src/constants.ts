@@ -73,23 +73,8 @@ export const CHAINS: ChainMap = {
     name: "Local Node",
     rpc: "https://ritual-chain--praphaprawanta.replit.app",
     symbol: "MCB",
-    chainId: 1337
-  },
-  mintme: { 
-    name: "MintMe", 
-    api: "https://api.mintme.com/wallet/balance", 
-    type: "api", 
-    symbol: "MINT", 
-    nativeAddress: "0x0000000000000000000000000000000000000000",
-    contract: "0x381911b21E0Cd8C3F4A57B332adCcfC0a64E26c5",
-    token: T2P_TOKEN_ADDRESS_MINTME
-  },
-  bsc: {
-    name: "BNB Smart Chain",
-    rpc: `https://bnb-mainnet.g.alchemy.com/v2/${import.meta.env.VITE_ALCHEMY_API_KEY || ""}`,
-    symbol: "BNB",
-    chainId: 56,
-    contract: MCB_CHAIN_SUPPLY_ADDRESS,
+    chainId: 1337,
+    contract: MEE_CHAIN_SUPPLY_ADDRESS,
     token: MCB_TOKEN_ADDRESS_BNB
   },
   shape: {

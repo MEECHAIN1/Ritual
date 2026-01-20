@@ -26,10 +26,13 @@ import { MeeChainProvider } from "./contexts/MeeChainContext";
 
 const App: React.FC = () => {
   const [showSplash, setShowSplash] = React.useState(true);
+  const splashTimerRef = React.useRef<NodeJS.Timeout | null>(null);
 
   React.useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 2500);
-    return () => clearTimeout(timer);
+    splashTimerRef.current = setTimeout(() => setShowSplash(false), 2500);
+    return () => {
+      if (splashTimerRef.current) clearTimeout(splashTimerRef.current);
+    };
   }, []);
 
   if (showSplash) {
