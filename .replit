@@ -1,4 +1,4 @@
-modules = ["nodejs-22"]
+modules = ["nodejs-22", "nix"]
 
 [nix]
 channel = "stable-25_05"
@@ -17,7 +17,7 @@ outputType = "webview"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "pnpm run dev -- --host --port 5000 --strictPort"
-waitForPort = 5000
+waitForPort = 80
 
 [[workflows.workflow]]
 name = "Server  node"
