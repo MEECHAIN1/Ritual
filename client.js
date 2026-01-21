@@ -18,7 +18,7 @@ export const ritualChain = defineChain({
 export const wagmiClient = createConfig({
   chains: [ritualChain, mainnet, bsc],
   transports: {
-    [rituaChain.id]: http("https://5617d570-5529-4af4-a094-326f4dc0a7a7-00-2l6ggkxwpanxa.pike.replit.dev"),
+    [rituaChain.id]: http("https://ritual-chain--praphaprawanta.replit.app"),
     [mainnet.id]: http(),
     [bsc.id]: http(),
   },

@@ -71,11 +71,11 @@ export const MINTME_PUBLIC_KEY = import.meta.env.VITE_MINTME_PUBLIC_KEY || "";
 export const CHAINS: ChainMap = {
   local: {
     name: "Local Node",
-    rpc: "https://ritual-chain--praphaprawanta.replit.app",
+    rpc: "http://0.0.0.0:8080",
     symbol: "MCB",
     chainId: 1337,
-    contract: MEE_CHAIN_SUPPLY_ADDRESS,
-    token: MCB_TOKEN_ADDRESS_BNB
+    contract: MEE_CHAIN_SUPPLY_ADDRESS="0x0d6a54c05cf57c0fb4c209872f2caf6fd2e89a85",
+    token: MCB_TOKEN_ADDRESS_BNB="0x8Da6Eb1cd5c0C8cf84bD522AB7c11747DB1128C9"
   },
   shape: {
     name: "Shape Mainnet",
@@ -84,19 +84,19 @@ export const CHAINS: ChainMap = {
     chainId: 11011
   },
   cronos: { 
-    name: "Cronos", 
-    rpc: "https://evm.cronos.org", 
-    contract: "0x6aB6d61428fde767387c5AEc82C092BDBCF1ab7A", 
-    abi: ERC20_ABI, 
-    symbol: "CRO", 
+    name: "Cronos",
+    rpc: "https://evm.cronos.org",
+    contract: "0x6aB6d61428fde767387c5AEc82C092BDBCF1ab7A",
+    abi: ERC20_ABI,
+    symbol: "CRO",
     chainId: 25 
   },
-  polygon: { 
-    name: "Polygon", 
-    rpc: "https://polygon-rpc.com", 
-    contract: "0x7D1AfA7B718a287236e768D37D5b8d2d4107bc05", 
-    abi: ERC20_ABI, 
-    symbol: "MATIC", 
+  polygon: {
+    name: "Polygon",
+    rpc: "https://polygon-rpc.com",
+    contract: "0x7D1AfA7B718a287236e768D37D5b8d2d4107bc05",
+    abi: ERC20_ABI,
+    symbol: "MATIC",
     chainId: 137 
   },
   arbitrum: {

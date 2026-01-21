@@ -63,7 +63,7 @@ const App: React.FC = () => {
             </p>
           </div>
         </div>
-        
+
         <style>{`
           @keyframes loading {
             0% { width: 0%; }
@@ -73,7 +73,7 @@ const App: React.FC = () => {
       </div>
     );
   };
-  
+
   return (
     <WagmiProvider config={config}>
       <RainbowKitProvider>

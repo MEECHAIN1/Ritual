@@ -6,12 +6,12 @@ export const ritualchain = defineChain({
   name: "RitualChain",
   nativeCurrency: { name: "MeeChain Coin", symbol: "MCB", decimals: 18 },
   rpcUrls: { 
-    default: { http: ["https://ritual-chain--praphaprawanta.replit.app"] } 
+    default: { http: ["http://0.0.0.0:8080"] } 
   },
   testnet: true,
 });
 
-const PRIMARY_RPC = import.meta.env.VITERPCURL || "https://ritual-chain--praphaprawanta.replit.app";
+const PRIMARY_RPC = import.meta.env.VITERPCURL || "http://0.0.0.0:8080",
 
 // ใน config...
 export const client = createPublicClient({
@@ -22,6 +22,7 @@ transports: {
     http("https://meechain.drpc.org"),        // ตัวเลือกที่ 2 (สำรอง)
     http("http://127.0.0.1:8545"),  
     http("https://ritual-chain--praphaprawanta.replit.app"),
+    http("http://0.0.0.0:8080"),
     // ตัวเลือกที่ 3 (Local)
   ], { rank: true }), // rank: true จะช่วยเช็คและเลือกตัวที่ตอบสนองดีที่สุดให้
 },
