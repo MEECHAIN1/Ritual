@@ -1,7 +1,7 @@
-import { createConfig, fallback } from 'wagmi';
-import { defineChain } from "viem";
-import { http } from "wagmi";
-import { mainnet, bsc } from "wagmi/chains";
+import { createConfig, http, fallback } from 'wagmi';
+import { mainnet, bsc } from 'wagmi/chains';
+import { defineChain, createPublicClient } from 'viem';
+
 // 1. ดึง RPC จาก ENV หรือใช้ค่า Default จาก Replit
 const PRIMARY_RPC = import.meta.env.VITE_RPC_URL || "http://127.0.0.1:8080";
 
@@ -33,7 +33,8 @@ export const config = createConfig({
 });
 
 // 4. สร้าง Public Client สำหรับการดึงข้อมูลทั่วไป (ถ้าจำเป็นต้องใช้แยก)
-  export const publicClient = createPublicClient({
+export const publicClient = createPublicClient({
+  chain: ritualChain,
   transport: http(PRIMARY_RPC),
   batch: {
     multicall: true, // เปิดใช้งาน Multicall เพื่อลดจำนวน Request

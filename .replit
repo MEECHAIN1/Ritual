@@ -1,11 +1,11 @@
-modules = ["nodejs-22", "nix"]
+modules = ["nodejs-22"]
 
 [nix]
 channel = "stable-25_05"
 packages = ["glibcLocales", "psmisc", "python312Packages.databricks-cli", "unzip"]
 
 [workflows]
-runButton = "pnpm run dev"
+runButton = "Project"
 
 [[workflows.workflow]]
 name = "Server"
@@ -17,7 +17,7 @@ outputType = "webview"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "pnpm run dev -- --host --port 5000 --strictPort"
-waitForPort = 80
+waitForPort = 5000
 
 [[workflows.workflow]]
 name = "Server  node"
